@@ -1,168 +1,639 @@
-import { useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
-import { projects } from "../data/projects";
-import TitleHeader from "../components/TitleHeader";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, CheckCircle2, Layers, ShieldCheck, X } from "lucide-react";
+import { projects } from "../data/portfolioData";
 
-gsap.registerPlugin(ScrollTrigger);
+const filterOptions = [
+  { id: "all", label: "All", count: "07" },
+  { id: "GitHub", label: "GitHub Repos", count: "03" },
+  { id: "Automation", label: "Automation Systems", count: "04" },
+];
 
-const AppShowcase = () => {
+function ProjectMockup({ project }) {
+  switch (project.id) {
+    case "edu-assist-ai":
+      return (
+        <svg viewBox="0 0 420 210" className="w-full h-auto" fill="none" aria-hidden="true">
+          <rect x="8" y="8" width="404" height="194" rx="10" fill="#FFFFFF" stroke="#D8D6CF" />
+          <rect x="8" y="8" width="404" height="30" rx="10" fill="#F5F4F0" />
+          <circle cx="26" cy="23" r="4" fill="#D8D6CF" />
+          <circle cx="40" cy="23" r="4" fill="#D8D6CF" />
+          <circle cx="54" cy="23" r="4" fill="#2D4BFF" />
+          <text x="74" y="27" fill="#6E6D68" fontSize="10" fontFamily="JetBrains Mono, monospace">
+            edu-assist-ai.onrender.com
+          </text>
+          <rect x="24" y="54" width="126" height="130" rx="8" fill="#F5F4F0" stroke="#D8D6CF" />
+          <text x="36" y="76" fill="#1F1F1F" fontSize="10" fontWeight="600" fontFamily="Manrope, sans-serif">
+            Study Session
+          </text>
+          <rect x="36" y="88" width="102" height="22" rx="5" fill="#2D4BFF" fillOpacity="0.12" stroke="#2D4BFF" strokeOpacity="0.35" />
+          <text x="45" y="102" fill="#2D4BFF" fontSize="9" fontFamily="JetBrains Mono, monospace">
+            Concept Tutor
+          </text>
+          <rect x="36" y="118" width="102" height="22" rx="5" fill="#FFFFFF" stroke="#D8D6CF" />
+          <text x="45" y="132" fill="#6E6D68" fontSize="9" fontFamily="JetBrains Mono, monospace">
+            Smart Notes
+          </text>
+          <rect x="36" y="148" width="102" height="22" rx="5" fill="#FFFFFF" stroke="#D8D6CF" />
+          <text x="45" y="162" fill="#6E6D68" fontSize="9" fontFamily="JetBrains Mono, monospace">
+            Practice Quiz
+          </text>
+          <rect x="164" y="54" width="232" height="130" rx="8" fill="#EAE9E4" fillOpacity="0.5" stroke="#D8D6CF" />
+          <rect x="178" y="68" width="142" height="22" rx="6" fill="#FFFFFF" stroke="#D8D6CF" />
+          <text x="188" y="82" fill="#1F1F1F" fontSize="9" fontFamily="Manrope, sans-serif">
+            Explain recursion step-by-step
+          </text>
+          <rect x="178" y="100" width="204" height="52" rx="6" fill="#FFFFFF" stroke="#2D4BFF" strokeOpacity="0.35" />
+          <text x="188" y="117" fill="#2D4BFF" fontSize="9" fontFamily="JetBrains Mono, monospace">
+            GEMINI API // RESPONSE
+          </text>
+          <rect x="188" y="126" width="176" height="6" rx="3" fill="#1F1F1F" fillOpacity="0.18" />
+          <rect x="188" y="138" width="140" height="6" rx="3" fill="#1F1F1F" fillOpacity="0.12" />
+          <rect x="178" y="160" width="84" height="16" rx="4" fill="#10B981" fillOpacity="0.15" />
+          <text x="186" y="171" fill="#047857" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
+            LIVE · VITE
+          </text>
+        </svg>
+      );
+    case "clientreply-ai-wrapper":
+      return (
+        <svg viewBox="0 0 380 180" className="w-full h-auto" fill="none" aria-hidden="true">
+          <rect x="8" y="8" width="364" height="164" rx="10" fill="#FFFFFF" stroke="#D8D6CF" />
+          <rect x="24" y="24" width="150" height="132" rx="8" fill="#F5F4F0" stroke="#D8D6CF" />
+          <text x="36" y="44" fill="#6E6D68" fontSize="9" fontFamily="JetBrains Mono, monospace">
+            CLIENT CONTEXT
+          </text>
+          <rect x="36" y="54" width="126" height="8" rx="3" fill="#1F1F1F" fillOpacity="0.2" />
+          <rect x="36" y="68" width="108" height="8" rx="3" fill="#1F1F1F" fillOpacity="0.12" />
+          <rect x="36" y="92" width="56" height="20" rx="5" fill="#2D4BFF" />
+          <text x="48" y="105" fill="#FFFFFF" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
+            Bid
+          </text>
+          <rect x="98" y="92" width="64" height="20" rx="5" fill="#FFFFFF" stroke="#D8D6CF" />
+          <text x="108" y="105" fill="#1F1F1F" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
+            Follow-up
+          </text>
+          <rect x="36" y="122" width="126" height="20" rx="5" fill="#FFFFFF" stroke="#D8D6CF" />
+          <text x="46" y="135" fill="#6E6D68" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
+            Gumroad Sync
+          </text>
+          <path d="M174 90 H202" stroke="#2D4BFF" strokeWidth="1.5" strokeDasharray="3 3" />
+          <rect x="202" y="24" width="154" height="132" rx="8" fill="#F5F4F0" stroke="#2D4BFF" strokeOpacity="0.4" />
+          <text x="214" y="44" fill="#2D4BFF" fontSize="9" fontFamily="JetBrains Mono, monospace">
+            GENERATED REPLY
+          </text>
+          <rect x="214" y="56" width="126" height="7" rx="3" fill="#1F1F1F" fillOpacity="0.24" />
+          <rect x="214" y="70" width="114" height="7" rx="3" fill="#1F1F1F" fillOpacity="0.16" />
+          <rect x="214" y="84" width="122" height="7" rx="3" fill="#1F1F1F" fillOpacity="0.16" />
+          <rect x="214" y="120" width="126" height="22" rx="5" fill="#10B981" fillOpacity="0.16" />
+          <text x="234" y="134" fill="#047857" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
+            Ready to Send
+          </text>
+        </svg>
+      );
+    case "autotube-creator":
+      return (
+        <svg viewBox="0 0 380 180" className="w-full h-auto" fill="none" aria-hidden="true">
+          <rect x="8" y="8" width="364" height="164" rx="10" fill="#FFFFFF" stroke="#D8D6CF" />
+          <rect x="24" y="54" width="84" height="72" rx="8" fill="#F5F4F0" stroke="#D8D6CF" />
+          <text x="66" y="86" textAnchor="middle" fill="#1F1F1F" fontSize="10" fontFamily="JetBrains Mono, monospace">
+            Topic Brief
+          </text>
+          <text x="66" y="102" textAnchor="middle" fill="#6E6D68" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
+            Stage 01
+          </text>
+          <path d="M108 90 H144" stroke="#2D4BFF" strokeWidth="1.5" />
+          <rect x="144" y="44" width="92" height="92" rx="8" fill="#F5F4F0" stroke="#2D4BFF" strokeOpacity="0.5" />
+          <text x="190" y="78" textAnchor="middle" fill="#2D4BFF" fontSize="10" fontFamily="JetBrains Mono, monospace">
+            Python AI
+          </text>
+          <text x="190" y="94" textAnchor="middle" fill="#1F1F1F" fontSize="9" fontFamily="Manrope, sans-serif">
+            Script + Media
+          </text>
+          <text x="190" y="112" textAnchor="middle" fill="#6E6D68" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
+            Stage 02
+          </text>
+          <path d="M236 90 H272" stroke="#10B981" strokeWidth="1.5" />
+          <rect x="272" y="54" width="84" height="72" rx="8" fill="#10B981" fillOpacity="0.1" stroke="#10B981" strokeOpacity="0.45" />
+          <text x="314" y="86" textAnchor="middle" fill="#047857" fontSize="10" fontFamily="JetBrains Mono, monospace">
+            Export MP4
+          </text>
+          <text x="314" y="102" textAnchor="middle" fill="#047857" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
+            Stage 03
+          </text>
+        </svg>
+      );
+    case "gumroad-growth-engine":
+      return (
+        <svg viewBox="0 0 380 180" className="w-full h-auto" fill="none" aria-hidden="true">
+          <rect x="8" y="8" width="364" height="164" rx="10" fill="#FFFFFF" stroke="#D8D6CF" />
+          <text x="26" y="34" fill="#6E6D68" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
+            5-FIELD LISTING QA GATE // GUMROAD OPS
+          </text>
+          <rect x="26" y="48" width="156" height="106" rx="8" fill="#F5F4F0" stroke="#D8D6CF" />
+          {["Title verified", "Summary concise", "Slug thumbnail", "Amount + file OK"].map((label, i) => (
+            <g key={label} transform={`translate(38, ${62 + i * 22})`}>
+              <rect x="0" y="0" width="12" height="12" rx="3" fill="#10B981" />
+              <path d="M3 6l2 2 4-4" stroke="#FFFFFF" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              <text x="20" y="9.5" fill="#1F1F1F" fontSize="9" fontFamily="Manrope, sans-serif">
+                {label}
+              </text>
+            </g>
+          ))}
+          <rect x="198" y="48" width="156" height="106" rx="8" fill="#2D4BFF" fillOpacity="0.06" stroke="#2D4BFF" strokeOpacity="0.35" />
+          <text x="212" y="68" fill="#2D4BFF" fontSize="9" fontFamily="JetBrains Mono, monospace">
+            OPENCLAW LOOP
+          </text>
+          <polyline
+            points="214,132 242,114 272,120 302,92 338,78"
+            stroke="#2D4BFF"
+            strokeWidth="2"
+            fill="none"
+          />
+          <circle cx="338" cy="78" r="4" fill="#10B981" />
+          <text x="212" y="144" fill="#6E6D68" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
+            KPIs + Social Sync
+          </text>
+        </svg>
+      );
+    case "thumbnail-factory-workflow":
+      return (
+        <svg viewBox="0 0 380 180" className="w-full h-auto" fill="none" aria-hidden="true">
+          <rect x="8" y="8" width="364" height="164" rx="10" fill="#FFFFFF" stroke="#D8D6CF" />
+          <rect x="24" y="26" width="110" height="128" rx="8" fill="#F5F4F0" stroke="#D8D6CF" />
+          <text x="36" y="46" fill="#6E6D68" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
+            SLUG MANIFEST
+          </text>
+          <rect x="36" y="58" width="86" height="18" rx="4" fill="#FFFFFF" stroke="#2D4BFF" strokeOpacity="0.45" />
+          <text x="42" y="70" fill="#2D4BFF" fontSize="8" fontFamily="JetBrains Mono, monospace">
+            /ai-prompt-kit
+          </text>
+          <rect x="36" y="84" width="86" height="18" rx="4" fill="#FFFFFF" stroke="#D8D6CF" />
+          <text x="42" y="96" fill="#1F1F1F" fontSize="8" fontFamily="JetBrains Mono, monospace">
+            /sop-checklist
+          </text>
+          <rect x="36" y="110" width="86" height="18" rx="4" fill="#FFFFFF" stroke="#D8D6CF" />
+          <text x="42" y="122" fill="#1F1F1F" fontSize="8" fontFamily="JetBrains Mono, monospace">
+            /notion-crm
+          </text>
+          <path d="M134 90 H164" stroke="#2D4BFF" strokeWidth="1.5" />
+          <rect x="164" y="26" width="192" height="128" rx="8" fill="#EAE9E4" fillOpacity="0.65" stroke="#D8D6CF" />
+          <rect x="180" y="42" width="74" height="44" rx="5" fill="#FFFFFF" stroke="#2D4BFF" strokeOpacity="0.5" />
+          <rect x="266" y="42" width="74" height="44" rx="5" fill="#FFFFFF" stroke="#D8D6CF" />
+          <rect x="180" y="96" width="160" height="42" rx="5" fill="#FFFFFF" stroke="#D8D6CF" />
+          <text x="192" y="121" fill="#047857" fontSize="9" fontFamily="JetBrains Mono, monospace">
+            100% slug-matched covers
+          </text>
+        </svg>
+      );
+    case "lead-dm-conversion-flow":
+      return (
+        <svg viewBox="0 0 380 180" className="w-full h-auto" fill="none" aria-hidden="true">
+          <rect x="8" y="8" width="364" height="164" rx="10" fill="#FFFFFF" stroke="#D8D6CF" />
+          <rect x="24" y="34" width="94" height="36" rx="6" fill="#F5F4F0" stroke="#D8D6CF" />
+          <text x="71" y="56" textAnchor="middle" fill="#1F1F1F" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
+            Inbound DM
+          </text>
+          <path d="M118 52 H148" stroke="#2D4BFF" strokeWidth="1.5" />
+          <rect x="148" y="34" width="98" height="36" rx="6" fill="#2D4BFF" fillOpacity="0.08" stroke="#2D4BFF" strokeOpacity="0.45" />
+          <text x="197" y="56" textAnchor="middle" fill="#2D4BFF" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
+            Stage Script
+          </text>
+          <path d="M197 70 V106" stroke="#D8D6CF" strokeWidth="1.5" />
+          <rect x="148" y="106" width="98" height="38" rx="6" fill="#F5F4F0" stroke="#D8D6CF" />
+          <text x="197" y="129" textAnchor="middle" fill="#1F1F1F" fontSize="9" fontFamily="JetBrains Mono, monospace">
+            Objection Branch
+          </text>
+          <path d="M246 52 H274 V125 H246" stroke="#10B981" strokeWidth="1.5" />
+          <rect x="274" y="70" width="84" height="40" rx="6" fill="#10B981" fillOpacity="0.12" stroke="#10B981" strokeOpacity="0.5" />
+          <text x="316" y="94" textAnchor="middle" fill="#047857" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
+            Checkout
+          </text>
+        </svg>
+      );
+    default:
+      return (
+        <svg viewBox="0 0 380 180" className="w-full h-auto" fill="none" aria-hidden="true">
+          <rect x="8" y="8" width="364" height="164" rx="10" fill="#FFFFFF" stroke="#D8D6CF" />
+          <text x="26" y="34" fill="#2D4BFF" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
+            DAILY US OPPORTUNITY SCAN // TOP 10
+          </text>
+          {[
+            { rank: "01", width: 210, score: "96" },
+            { rank: "02", width: 184, score: "91" },
+            { rank: "03", width: 162, score: "87" },
+            { rank: "04", width: 138, score: "83" },
+          ].map((row, i) => (
+            <g key={row.rank} transform={`translate(26, ${52 + i * 26})`}>
+              <text x="0" y="12" fill="#6E6D68" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
+                #{row.rank}
+              </text>
+              <rect x="30" y="2" width="246" height="14" rx="4" fill="#F5F4F0" />
+              <rect
+                x="30"
+                y="2"
+                width={row.width}
+                height="14"
+                rx="4"
+                fill={i === 0 ? "#2D4BFF" : "#1F1F1F"}
+                fillOpacity={i === 0 ? "0.85" : "0.22"}
+              />
+              <text x="292" y="12" fill="#1F1F1F" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
+                {row.score} pts
+              </text>
+            </g>
+          ))}
+        </svg>
+      );
+  }
+}
+
+export default function ShowcaseSection() {
   const sectionRef = useRef(null);
+  const [activeFilter, setActiveFilter] = useState("all");
+  const [inspectedProject, setInspectedProject] = useState(null);
 
-  useGSAP(() => {
-    gsap.fromTo(
-      sectionRef.current,
-      { opacity: 0 },
-      { opacity: 1, duration: 1.5 }
+  const filteredProjects =
+    activeFilter === "all"
+      ? projects
+      : projects.filter((p) => p.category === activeFilter);
+
+  useEffect(() => {
+    const root = sectionRef.current;
+    if (!root) return;
+    const items = root.querySelectorAll(".reveal-up");
+    const prefersReduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+
+    if (prefersReduced || !("IntersectionObserver" in window)) {
+      items.forEach((el) => el.classList.add("visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08 }
     );
 
-    gsap.utils.toArray(".project-card").forEach((card, index) => {
-      gsap.fromTo(
-        card,
-        { y: 60, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.8,
-          delay: 0.15 * (index % 3),
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: card,
-            start: "top bottom-=80",
-          },
-        }
-      );
-    });
-  }, []);
+    items.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [activeFilter]);
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === "Escape" && inspectedProject) {
+        setInspectedProject(null);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [inspectedProject]);
+
+  useEffect(() => {
+    document.body.style.overflow = inspectedProject ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [inspectedProject]);
 
   return (
-    <div id="work" ref={sectionRef} className="w-full px-5 md:px-20 py-16 md:py-28">
-      <TitleHeader
-        title="My Recent Work"
-        sub="🚀 Real Projects, Real Results"
-      />
-
-      {/* Featured Project — first project is big */}
-      <div className="mt-16 mb-12">
-        <div className="project-card group relative rounded-2xl overflow-hidden border border-black-50 bg-black-100 hover:border-purple-500/30 transition-all duration-500">
-          <div className="grid grid-cols-1 xl:grid-cols-2">
-            <div className="relative h-64 md:h-80 xl:h-full overflow-hidden">
-              <img
-                src={projects[0].image}
-                alt={projects[0].title}
-                loading="lazy"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent xl:bg-gradient-to-r" />
+    <section id="work" ref={sectionRef} className="bg-lena-bg border-b border-lena-border">
+      <div className="max-w-[1280px] mx-auto px-5 md:px-10 py-16 md:py-24">
+        {/* Section Header + Filters */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div className="reveal-up">
+            <div className="font-mono text-xs font-medium tracking-[0.14em] uppercase text-lena-cobalt mb-3">
+              01 / SELECTED WORK
             </div>
-            <div className="p-6 md:p-10 flex flex-col justify-center">
-              <div className="flex flex-wrap gap-2 mb-4">
-                {projects[0].tags.map((tag) => (
-                  <span key={tag} className="tech-tag">{tag}</span>
-                ))}
-              </div>
-              <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-4">
-                {projects[0].title}
-              </h2>
-              <p className="text-white-50 text-sm md:text-base mb-3">
-                <span className="text-red-400 font-medium">Problem:</span> {projects[0].problem}
-              </p>
-              <p className="text-white-50 text-sm md:text-base mb-6">
-                <span className="text-green-400 font-medium">Solution:</span> {projects[0].solution}
-              </p>
-              <div className="flex gap-3">
-                <a
-                  href={projects[0].liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-5 py-2.5 rounded-lg bg-white text-black font-semibold text-sm hover:bg-white-50 transition-colors duration-300"
-                >
-                  View Live ↗
-                </a>
-                <a
-                  href={projects[0].githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-5 py-2.5 rounded-lg bg-black-200 border border-black-50 text-white-50 font-semibold text-sm hover:border-white/20 transition-colors duration-300"
-                >
-                  Source Code
-                </a>
-              </div>
-            </div>
+            <h2 className="text-[34px] md:text-[48px] leading-[1.08] tracking-[-0.03em] font-bold text-lena-ink">
+              Ideas made tangible.
+            </h2>
+            <p className="text-[15px] md:text-[16px] text-lena-muted mt-3 max-w-[560px]">
+              Production GitHub repositories and end-to-end AI automation pipelines — inspect the architecture, problem framing, and live builds.
+            </p>
           </div>
+
+          <div
+            className="reveal-up flex flex-wrap items-center gap-2"
+            role="group"
+            aria-label="Filter projects by category"
+          >
+            {filterOptions.map((opt) => {
+              const selected = activeFilter === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => setActiveFilter(opt.id)}
+                  className={`min-h-[44px] px-4 py-2 rounded-control border text-[13px] font-medium inline-flex items-center gap-2 transition-colors duration-150 focus-ring ${
+                    selected
+                      ? "bg-lena-cobalt text-white border-lena-cobalt"
+                      : "bg-lena-stone/70 text-lena-ink border-lena-border hover:bg-lena-stone hover:border-lena-ink/40"
+                  }`}
+                >
+                  <span>{opt.label}</span>
+                  <span
+                    className={`font-mono text-[11px] tabular-nums ${
+                      selected ? "text-white/85" : "text-lena-muted"
+                    }`}
+                  >
+                    ({opt.count})
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Editorial Showcase Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {filteredProjects.map((project, idx) => {
+            const isHeroFeature =
+              (activeFilter === "all" || activeFilter === "GitHub") && idx === 0;
+
+            return (
+              <article
+                key={project.id}
+                className={`reveal-up rounded-panel border border-lena-border bg-lena-stone/75 overflow-hidden transition-colors duration-200 hover:border-lena-ink/35 ${
+                  isHeroFeature
+                    ? "lg:col-span-2 grid grid-cols-1 lg:grid-cols-12"
+                    : "flex flex-col justify-between"
+                }`}
+              >
+                {/* Warm Stone / Sand Mockup Frame */}
+                <div
+                  className={`${
+                    isHeroFeature ? "lg:col-span-6" : ""
+                  } bg-lena-sand/75 p-5 sm:p-6 border-b ${
+                    isHeroFeature ? "lg:border-b-0 lg:border-r" : ""
+                  } border-lena-border flex items-center justify-center`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setInspectedProject(project)}
+                    className="w-full text-left focus-ring rounded-card transition-transform duration-300 ease-swiss hover:-translate-y-0.5"
+                    aria-label={`Inspect architecture for ${project.title}`}
+                  >
+                    <ProjectMockup project={project} />
+                  </button>
+                </div>
+
+                {/* Editorial Details */}
+                <div
+                  className={`${
+                    isHeroFeature ? "lg:col-span-6" : ""
+                  } p-6 sm:p-7 flex flex-col justify-between gap-6 bg-lena-bg/65`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-4">
+                      <span className="font-mono text-xs text-lena-muted tabular-nums">
+                        /0{idx + 1}
+                      </span>
+                      <span className="font-mono text-[11px] uppercase tracking-[0.08em] px-2.5 py-1 rounded-tag bg-lena-stone border border-lena-border text-lena-ink">
+                        {project.category}
+                      </span>
+                    </div>
+
+                    <h3 className="text-[22px] sm:text-[26px] font-bold tracking-[-0.02em] text-lena-ink leading-tight">
+                      {project.title}
+                    </h3>
+
+                    <p className="mt-3 text-[15px] leading-[1.6] text-lena-muted">
+                      {project.summary}
+                    </p>
+
+                    <div className="mt-5 flex flex-wrap gap-2">
+                      {project.tags.map((tag) => (
+                        <span key={tag} className="tag-pill">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Working Action Row */}
+                  <div className="pt-4 border-t border-lena-border flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-cobalt text-[13px] px-4 focus-ring"
+                        >
+                          <span>Live Demo</span>
+                          <ArrowUpRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+                        </a>
+                      )}
+                      {project.githubUrl && (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-editorial-outline text-[13px] px-4 focus-ring"
+                        >
+                          <span>GitHub</span>
+                          <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setInspectedProject(project)}
+                      className="min-h-[44px] px-2 inline-flex items-center gap-1.5 text-[13px] font-semibold text-lena-ink hover:text-lena-cobalt transition-colors duration-150 focus-ring rounded"
+                    >
+                      <span className="border-b border-lena-ink/50 hover:border-lena-cobalt pb-0.5">
+                        Inspect Architecture
+                      </span>
+                      <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
 
-      {/* Rest of the projects in a grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-        {projects.slice(1).map((project) => (
+      {/* Accessible Light-Mode Architecture Inspector Modal */}
+      {inspectedProject && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="arch-modal-title"
+          className="fixed inset-0 z-50 flex items-center justify-end"
+        >
           <div
-            key={project.id}
-            className="project-card group relative rounded-2xl overflow-hidden border border-black-50 bg-black-100 hover:border-purple-500/30 transition-all duration-500 flex flex-col"
-          >
-            {/* Image */}
-            <div className="relative h-48 md:h-52 overflow-hidden">
-              <img
-                src={project.image}
-                alt={project.title}
-                loading="lazy"
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black-100 to-transparent" />
-              {/* Tags floating on image */}
-              <div className="absolute bottom-3 left-3 flex flex-wrap gap-1.5">
-                {project.tags.slice(0, 3).map((tag) => (
-                  <span
-                    key={tag}
-                    className="px-2 py-0.5 text-[10px] md:text-xs font-medium rounded-full bg-black/70 backdrop-blur-sm text-white-50 border border-white/10"
-                  >
-                    {tag}
-                  </span>
-                ))}
-                {project.tags.length > 3 && (
-                  <span className="px-2 py-0.5 text-[10px] md:text-xs rounded-full bg-black/70 backdrop-blur-sm text-white-50 border border-white/10">
-                    +{project.tags.length - 3}
-                  </span>
-                )}
+            className="absolute inset-0 bg-lena-ink/45 backdrop-blur-sm"
+            onClick={() => setInspectedProject(null)}
+            aria-hidden="true"
+          />
+
+          <aside className="relative z-10 w-full max-w-[580px] h-full bg-lena-bg border-l border-lena-border flex flex-col overflow-hidden shadow-2xl">
+            <div className="px-6 py-5 border-b border-lena-border bg-lena-stone flex items-center justify-between gap-4">
+              <div className="min-w-0">
+                <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-lena-cobalt">
+                  System Architecture &middot; {inspectedProject.category}
+                </div>
+                <h3
+                  id="arch-modal-title"
+                  className="text-[20px] font-bold text-lena-ink truncate mt-0.5"
+                >
+                  {inspectedProject.title}
+                </h3>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setInspectedProject(null)}
+                className="touch-target rounded-control border border-lena-border bg-lena-bg text-lena-ink hover:bg-lena-sand focus-ring shrink-0"
+                aria-label="Close architecture inspector"
+              >
+                <X className="w-[18px] h-[18px]" strokeWidth={1.5} aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto p-6 space-y-6">
+              <div className="rounded-card bg-lena-sand/70 border border-lena-border p-4">
+                <ProjectMockup project={inspectedProject} />
+              </div>
+
+              <div className="grid grid-cols-1 gap-4">
+                <div className="rounded-card bg-lena-stone/80 border border-lena-border p-4">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.08em] text-lena-muted mb-1.5">
+                    Problem Statement
+                  </div>
+                  <p className="text-[14px] leading-[1.6] text-lena-ink">
+                    {inspectedProject.problem}
+                  </p>
+                </div>
+
+                <div className="rounded-card bg-lena-stone/80 border border-lena-border p-4">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.08em] text-lena-cobalt mb-1.5">
+                    Engineered Solution
+                  </div>
+                  <p className="text-[14px] leading-[1.6] text-lena-ink">
+                    {inspectedProject.solution}
+                  </p>
+                </div>
+              </div>
+
+              {inspectedProject.architecture && (
+                <div>
+                  <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-lena-muted mb-3">
+                    <Layers className="w-3.5 h-3.5 text-lena-cobalt" strokeWidth={1.5} aria-hidden="true" />
+                    <span>Architecture Breakdown</span>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="rounded-control bg-white border border-lena-border p-3.5">
+                      <div className="font-mono text-[11px] text-lena-muted">Trigger</div>
+                      <div className="text-[13px] font-medium text-lena-ink mt-1 leading-snug">
+                        {inspectedProject.architecture.trigger}
+                      </div>
+                    </div>
+                    <div className="rounded-control bg-white border border-lena-border p-3.5">
+                      <div className="font-mono text-[11px] text-lena-muted">Stack</div>
+                      <div className="text-[13px] font-medium text-lena-ink mt-1 leading-snug">
+                        {inspectedProject.architecture.stack}
+                      </div>
+                    </div>
+                    <div className="sm:col-span-2 rounded-control bg-white border border-lena-border p-3.5">
+                      <div className="font-mono text-[11px] text-lena-muted">Core Execution Loop</div>
+                      <div className="text-[13px] font-medium text-lena-ink mt-1 leading-snug">
+                        {inspectedProject.architecture.coreLoop}
+                      </div>
+                    </div>
+                    <div className="sm:col-span-2 rounded-control bg-lena-stone/80 border border-lena-border p-3.5 flex items-start gap-2.5">
+                      <ShieldCheck className="w-4 h-4 text-lena-emerald shrink-0 mt-0.5" strokeWidth={1.75} aria-hidden="true" />
+                      <div>
+                        <div className="font-mono text-[11px] text-lena-muted">SOP Safeguard</div>
+                        <div className="text-[13px] font-medium text-lena-ink mt-0.5 leading-snug">
+                          {inspectedProject.architecture.safeguard}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {inspectedProject.highlights && (
+                <div>
+                  <div className="font-mono text-[11px] uppercase tracking-[0.08em] text-lena-muted mb-2.5">
+                    Key Highlights
+                  </div>
+                  <ul className="space-y-2">
+                    {inspectedProject.highlights.map((hl) => (
+                      <li key={hl} className="flex items-start gap-2.5 text-[14px] text-lena-ink">
+                        <CheckCircle2
+                          className="w-4 h-4 text-lena-cobalt shrink-0 mt-0.5"
+                          strokeWidth={1.75}
+                          aria-hidden="true"
+                        />
+                        <span>{hl}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              <div>
+                <div className="font-mono text-[11px] uppercase tracking-[0.08em] text-lena-muted mb-2.5">
+                  Technologies
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {inspectedProject.tags.map((tag) => (
+                    <span key={tag} className="tag-pill">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
 
-            {/* Content */}
-            <div className="p-5 flex flex-col flex-1">
-              <h3 className="text-lg md:text-xl font-bold text-white mb-2 group-hover:text-purple-300 transition-colors duration-300">
-                {project.title}
-              </h3>
-              <p className="text-white-50 text-sm leading-relaxed mb-4 flex-1">
-                {project.solution}
-              </p>
-
-              {/* Links */}
-              <div className="flex items-center gap-3 pt-3 border-t border-black-50">
-                <span
-                  className="text-sm font-medium text-slate-500 flex items-center gap-1 cursor-not-allowed opacity-60"
-                >
-                  🚧 Coming Soon
-                </span>
-                <span className="text-black-50">|</span>
+            <div className="px-6 py-4 border-t border-lena-border bg-lena-stone flex flex-wrap items-center gap-3">
+              {inspectedProject.liveUrl && (
                 <a
-                  href={project.githubUrl}
+                  href={inspectedProject.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm font-medium text-white-50 hover:text-white transition-colors duration-300 flex items-center gap-1"
+                  className="btn-cobalt text-[13px] focus-ring"
                 >
-                  Code
-                  <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                  </svg>
+                  <span>Open Live Demo</span>
+                  <ArrowUpRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
                 </a>
-              </div>
+              )}
+              {inspectedProject.githubUrl && (
+                <a
+                  href={inspectedProject.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-editorial-outline text-[13px] focus-ring"
+                >
+                  <span>View on GitHub</span>
+                  <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+                </a>
+              )}
+              {!inspectedProject.liveUrl && !inspectedProject.githubUrl && (
+                <a
+                  href="#contact"
+                  onClick={() => setInspectedProject(null)}
+                  className="btn-cobalt text-[13px] focus-ring"
+                >
+                  <span>Request System Walkthrough</span>
+                  <ArrowUpRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+                </a>
+              )}
             </div>
-          </div>
-        ))}
-      </div>
-    </div>
+          </aside>
+        </div>
+      )}
+    </section>
   );
-};
-
-export default AppShowcase;
+}

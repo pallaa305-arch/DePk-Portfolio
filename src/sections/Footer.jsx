@@ -1,78 +1,205 @@
-import { useState } from "react";
-import { socialImgs } from "../constants";
+import { useEffect, useState } from "react";
+import { ArrowUpRight, Mail, X } from "lucide-react";
+import { profile } from "../data/portfolioData";
 
-const Footer = () => {
-  const [showTerms, setShowTerms] = useState(false);
+function GitHubIcon({ className = "w-4 h-4" }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+      <path d="M9 18c-4.51 2-5-2-7-2" />
+    </svg>
+  );
+}
+
+function LinkedInIcon({ className = "w-4 h-4" }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+      <rect width="4" height="12" x="2" y="9" />
+      <circle cx="4" cy="4" r="2" />
+    </svg>
+  );
+}
+
+export default function Footer() {
+  const [termsOpen, setTermsOpen] = useState(false);
+
+  useEffect(() => {
+    function handleKeyDown(e) {
+      if (e.key === "Escape") {
+        setTermsOpen(false);
+      }
+    }
+    if (termsOpen) {
+      window.addEventListener("keydown", handleKeyDown);
+    }
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [termsOpen]);
 
   return (
-    <footer className="footer relative">
-      <div className="footer-container">
-        <div className="flex flex-col justify-center">
-          <button 
-            onClick={() => setShowTerms(true)}
-            className="text-white-50 hover:text-white transition-colors text-sm md:text-base text-left"
-          >
-            Terms & Conditions
-          </button>
+    <footer className="bg-lena-bg border-t border-lena-border text-lena-ink pt-12 pb-24 md:pb-10 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-lena-border">
+          {/* Col 1: Brand Thesis */}
+          <div className="md:col-span-5 space-y-2">
+            <div className="font-mono text-xs uppercase tracking-widest text-lena-cobalt">
+              Independent by Execution
+            </div>
+            <p className="text-lg font-semibold text-lena-ink">
+              Practical AI workflows. Measurable outcomes.
+            </p>
+            <p className="text-sm text-lena-muted">
+              &copy; 2026 {profile.name} ({profile.handle}). All rights reserved.
+            </p>
+          </div>
+
+          {/* Col 2: Quick Section Links */}
+          <div className="md:col-span-4 space-y-2.5">
+            <div className="font-mono text-xs uppercase tracking-widest text-lena-muted">
+              Navigate
+            </div>
+            <div className="grid grid-cols-2 gap-2 text-sm">
+              <a
+                href="#work"
+                className="inline-flex items-center gap-1 text-lena-ink hover:text-lena-cobalt transition-colors"
+              >
+                <span>Selected work</span>
+                <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.5} />
+              </a>
+              <a
+                href="#about"
+                className="inline-flex items-center gap-1 text-lena-ink hover:text-lena-cobalt transition-colors"
+              >
+                <span>About Deepak</span>
+                <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.5} />
+              </a>
+              <a
+                href="#certifications"
+                className="inline-flex items-center gap-1 text-lena-ink hover:text-lena-cobalt transition-colors"
+              >
+                <span>Certifications</span>
+                <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.5} />
+              </a>
+              <a
+                href="#experience"
+                className="inline-flex items-center gap-1 text-lena-ink hover:text-lena-cobalt transition-colors"
+              >
+                <span>Experience</span>
+                <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.5} />
+              </a>
+            </div>
+          </div>
+
+          {/* Col 3: Location, Socials & Terms */}
+          <div className="md:col-span-3 space-y-3">
+            <div className="font-mono text-xs uppercase tracking-widest text-lena-muted">
+              Based In
+            </div>
+            <p className="text-sm text-lena-ink">
+              {profile.location} · Working with teams everywhere.
+            </p>
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <a
+                href={profile.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub profile"
+                className="touch-target rounded-control border border-lena-border bg-lena-stone hover:border-lena-ink text-lena-ink transition-colors focus-ring"
+              >
+                <GitHubIcon className="w-4 h-4" />
+              </a>
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile"
+                className="touch-target rounded-control border border-lena-border bg-lena-stone hover:border-lena-ink text-lena-ink transition-colors focus-ring"
+              >
+                <LinkedInIcon className="w-4 h-4" />
+              </a>
+              <a
+                href={`mailto:${profile.email}`}
+                aria-label="Send email"
+                className="touch-target rounded-control border border-lena-border bg-lena-stone hover:border-lena-ink text-lena-ink transition-colors focus-ring"
+              >
+                <Mail className="w-4 h-4" strokeWidth={1.5} />
+              </a>
+              <button
+                type="button"
+                onClick={() => setTermsOpen(true)}
+                className="min-h-[44px] px-3 py-2 rounded-control border border-lena-border bg-lena-stone hover:border-lena-ink font-mono text-xs text-lena-ink transition-colors focus-ring"
+              >
+                Terms
+              </button>
+            </div>
+          </div>
         </div>
-        <div className="socials flex gap-4">
-          {socialImgs.map((socialImg, index) => (
-            <a 
-              key={index} 
-              href={socialImg.url} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="icon w-10 h-10 flex items-center justify-center rounded-full bg-black-100 hover:bg-black-200 transition-colors"
-            >
-              {socialImg.name === "email" ? (
-                <svg className="w-5 h-5 text-white-50" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-              ) : (
-                <img src={socialImg.imgPath} alt={socialImg.name} className="w-5 h-5 object-contain" loading="lazy" />
-              )}
-            </a>
-          ))}
-        </div>
-        <div className="flex flex-col justify-center">
-          <p className="text-center md:text-end text-sm md:text-base">
-            © 2023 DePk KaTaRia. All rights reserved.
-          </p>
+
+        {/* Giant Outlined Watermark */}
+        <div
+          className="pt-8 select-none pointer-events-none overflow-hidden"
+          aria-hidden="true"
+        >
+          <div className="text-outline-subtle font-extrabold tracking-tight leading-[0.85] text-[4.5rem] sm:text-[8.5rem] lg:text-[11.5rem] text-center">
+            Deepak.
+          </div>
         </div>
       </div>
 
-      {showTerms && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm transition-all">
-          <div className="bg-black-200 border border-black-50 rounded-2xl p-6 md:p-8 max-w-lg w-full shadow-2xl relative">
-            <button 
-              onClick={() => setShowTerms(false)}
-              className="absolute top-4 right-4 text-white-50 hover:text-white transition-colors"
-            >
-              <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-            <h3 className="text-2xl font-bold text-white mb-4">Terms & Conditions</h3>
-            <div className="text-white-50 text-sm md:text-base space-y-3 max-h-[60vh] overflow-y-auto custom-scrollbar">
-              <p>Welcome to my portfolio website.</p>
-              <p><strong>1. Introduction</strong><br/>This website serves as a digital portfolio demonstrating my work, projects, and skills as a software developer.</p>
-              <p><strong>2. Intellectual Property</strong><br/>All projects, code snippets, and designs showcased on this website are either my original work, open-source contributions, or work done for clients (displayed with permission). You may not use, reproduce, or distribute any content from this site without explicit permission.</p>
-              <p><strong>3. External Links</strong><br/>This portfolio contains links to external websites, GitHub repositories, and live project demos. I am not responsible for the content, privacy policies, or practices of any third-party sites.</p>
-              <p><strong>4. Disclaimer</strong><br/>The information on this website is provided "as is" without any warranties. While I strive to keep the information up to date and correct, I make no representations or warranties of any kind regarding completeness or accuracy.</p>
-            </div>
-            <div className="mt-6 flex justify-end">
-              <button 
-                onClick={() => setShowTerms(false)}
-                className="px-6 py-2 bg-white text-black font-semibold rounded-lg hover:bg-white-50 transition-colors"
+      {/* Terms & Conditions Modal */}
+      {termsOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="terms-modal-title"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setTermsOpen(false);
+          }}
+        >
+          <div className="w-full max-w-lg rounded-panel bg-lena-bg border border-lena-border overflow-hidden shadow-2xl">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-lena-border bg-lena-stone">
+              <h3 id="terms-modal-title" className="text-lg font-bold text-lena-ink">
+                Terms &amp; Conditions
+              </h3>
+              <button
+                type="button"
+                onClick={() => setTermsOpen(false)}
+                aria-label="Close terms modal"
+                className="touch-target rounded-control border border-lena-border bg-lena-bg text-lena-ink hover:border-lena-ink focus-ring"
               >
-                Close
+                <X className="w-4 h-4" strokeWidth={1.75} />
               </button>
+            </div>
+            <div className="p-6 space-y-3 text-sm text-lena-muted leading-relaxed">
+              <p>
+                This portfolio presents verified automation systems, open-source repositories, and credentials built by {profile.name} ({profile.handle}).
+              </p>
+              <p>
+                Repositories linked on GitHub follow their respective open-source licenses. Messages sent via the contact composer launch your local email client to {profile.email}.
+              </p>
             </div>
           </div>
         </div>
       )}
     </footer>
   );
-};
-
-export default Footer;
+}

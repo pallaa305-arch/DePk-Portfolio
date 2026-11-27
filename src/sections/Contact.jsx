@@ -1,171 +1,320 @@
-import { useRef, useState } from "react";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
+import { useState } from "react";
+import { ArrowUpRight, Check, Copy, Mail, MapPin, Phone } from "lucide-react";
+import { profile } from "../data/portfolioData";
 
-import TitleHeader from "../components/TitleHeader";
+function GitHubIcon({ className = "w-4 h-4" }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+      <path d="M9 18c-4.51 2-5-2-7-2" />
+    </svg>
+  );
+}
 
-const Contact = () => {
-  const formRef = useRef(null);
-  const characterRef = useRef(null);
-  const glowRef = useRef(null);
-  const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState(false);
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
+function LinkedInIcon({ className = "w-4 h-4" }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+      <rect width="4" height="12" x="2" y="9" />
+      <circle cx="4" cy="4" r="2" />
+    </svg>
+  );
+}
 
-  useGSAP(() => {
-    // Character entrance
-    gsap.fromTo(
-      characterRef.current,
-      { x: 100, opacity: 0, scale: 0.8 },
-      { x: 0, opacity: 1, scale: 1, duration: 1.2, ease: "back.out(1.4)",
-        scrollTrigger: { trigger: "#contact", start: "top center" }
+export default function Contact() {
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [copied, setCopied] = useState(false);
+  const [feedback, setFeedback] = useState({ text: "", error: false });
+
+  function handleCopyEmail() {
+    const finish = () => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    };
+    const fallbackCopy = () => {
+      const textarea = document.createElement("textarea");
+      textarea.value = profile.email;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+      } catch {
+        // ignore fallback copy error
       }
-    );
+      document.body.removeChild(textarea);
+      finish();
+    };
 
-    // Floating animation
-    gsap.to(characterRef.current, {
-      y: -12,
-      duration: 3,
-      repeat: -1,
-      yoyo: true,
-      ease: "sine.inOut",
-      delay: 1.2
-    });
-
-    // Glow pulse
-    gsap.to(glowRef.current, {
-      opacity: 0.5,
-      scale: 1.1,
-      duration: 2.5,
-      repeat: -1,
-      yoyo: true,
-      ease: "sine.inOut"
-    });
-  });
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setForm({ ...form, [name]: value });
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setLoading(true);
-
-    try {
-      const subject = encodeURIComponent(`Portfolio Contact from ${form.name}`);
-      const body = encodeURIComponent(
-        `Name: ${form.name}\nEmail: ${form.email}\n\nMessage:\n${form.message}`
-      );
-
-      // Trigger default email client
-      window.location.href = `mailto:Seepallaa@gmail.com?subject=${subject}&body=${body}`;
-
-      // Reset form and show success state
-      setForm({ name: "", email: "", message: "" });
-      setSuccess(true);
-      setTimeout(() => setSuccess(false), 3000);
-    } catch (error) {
-      console.error("Error opening email client:", error);
-    } finally {
-      setLoading(false);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(profile.email).then(finish).catch(fallbackCopy);
+    } else {
+      fallbackCopy();
     }
-  };
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const name = form.name.trim();
+    const email = form.email.trim();
+    const message = form.message.trim();
+
+    if (!name || !email || !message) {
+      setFeedback({
+        text: "Please enter your name, email address, and message.",
+        error: true,
+      });
+      return;
+    }
+
+    setFeedback({
+      text: `Opening mail client to ${profile.email}.`,
+      error: false,
+    });
+
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+    const body = encodeURIComponent(
+      `Name: ${name}\nEmail: ${email}\n\n${message}`
+    );
+    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+  }
 
   return (
-    <section id="contact" className="flex-center section-padding">
-      <div className="w-full h-full md:px-10 px-5">
-        <TitleHeader
-          title="Get in Touch – Let's Connect"
-          sub="💬 Have questions or ideas? Let's talk! 🚀"
-        />
-        <div className="grid-12-cols mt-16">
-          <div className="xl:col-span-5">
-            <div className="flex-center card-border rounded-xl p-10">
-              <form
-                ref={formRef}
-                onSubmit={handleSubmit}
-                className="w-full flex flex-col gap-7"
-              >
-                <div>
-                  <label htmlFor="name">Your name</label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    value={form.name}
-                    onChange={handleChange}
-                    placeholder="What's your good name?"
-                    required
-                  />
-                </div>
+    <section
+      id="contact"
+      className="py-20 md:py-28 bg-lena-cobalt text-white"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="space-y-6 pb-12 border-b border-white/20 reveal-up">
+          <p className="font-mono text-xs uppercase tracking-widest text-white/80">
+            05 / What&apos;s Next? — Open to AI Pilot &amp; Automation Roles
+          </p>
+          <h2 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.02]">
+            Let&apos;s build
+            <br />
+            something <span className="text-outline-white">measurable.</span>
+          </h2>
+        </div>
 
-                <div>
-                  <label htmlFor="email">Your Email</label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value={form.email}
-                    onChange={handleChange}
-                    placeholder="What's your email address?"
-                    required
-                  />
-                </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 pt-12 items-start">
+          {/* Left: Direct Contact Endpoints */}
+          <div className="lg:col-span-5 space-y-5 reveal-up">
+            <p className="text-base sm:text-lg text-white/85 leading-relaxed">
+              Ready to contribute as an AI Pilot, Vibe Coding Specialist, or Automation Builder. Reach out directly by email, WhatsApp, or LinkedIn.
+            </p>
 
-                <div>
-                  <label htmlFor="message">Your Message</label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    value={form.message}
-                    onChange={handleChange}
-                    placeholder="How can I help you?"
-                    rows="5"
-                    required
-                  />
-                </div>
-
-                <button type="submit">
-                  <div className={`cta-button group ${success ? 'border-emerald-500/50' : ''}`}>
-                    <div className={success ? "bg-emerald-500/10 absolute inset-0 rounded-full" : "bg-circle"} />
-                    <p className={`text ${success ? 'text-emerald-400' : ''}`}>
-                      {loading ? "Preparing..." : success ? "Opening Email App 🚀" : "Send Message"}
-                    </p>
-                    {!success && (
-                      <div className="arrow-wrapper">
-                        <img src="/images/arrow-down.svg" alt="arrow" />
-                      </div>
-                    )}
+            <div className="space-y-3">
+              {/* Email + Copy Button */}
+              <div className="p-4 rounded-card bg-white/10 border border-white/20 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <Mail className="w-4 h-4 text-white shrink-0" strokeWidth={1.5} />
+                  <div className="min-w-0">
+                    <div className="font-mono text-[10px] uppercase tracking-wider text-white/70">
+                      Email
+                    </div>
+                    <div className="font-mono text-sm text-white truncate">
+                      {profile.email}
+                    </div>
                   </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="min-h-[44px] px-3.5 py-2 rounded-control bg-white text-lena-ink font-mono text-xs font-semibold hover:bg-lena-bg inline-flex items-center gap-1.5 shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-lena-emerald" strokeWidth={2} />
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" strokeWidth={1.5} />
+                      <span>Copy</span>
+                    </>
+                  )}
                 </button>
-              </form>
+              </div>
+
+              {/* WhatsApp */}
+              <a
+                href={`https://wa.me/${profile.whatsapp}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-4 rounded-card bg-white/10 border border-white/20 hover:bg-white/15 flex items-center justify-between gap-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                <div className="flex items-center gap-3">
+                  <Phone className="w-4 h-4 text-white shrink-0" strokeWidth={1.5} />
+                  <div>
+                    <div className="font-mono text-[10px] uppercase tracking-wider text-white/70">
+                      Phone &amp; WhatsApp
+                    </div>
+                    <div className="font-mono text-sm text-white">
+                      {profile.phone}
+                    </div>
+                  </div>
+                </div>
+                <span className="font-mono text-xs text-white inline-flex items-center gap-1">
+                  <span>WhatsApp</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} />
+                </span>
+              </a>
+
+              {/* Location */}
+              <div className="p-4 rounded-card bg-white/10 border border-white/20 flex items-center gap-3">
+                <MapPin className="w-4 h-4 text-white shrink-0" strokeWidth={1.5} />
+                <div>
+                  <div className="font-mono text-[10px] uppercase tracking-wider text-white/70">
+                    Location
+                  </div>
+                  <div className="text-sm text-white font-medium">
+                    {profile.location}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5 pt-2">
+              <a
+                href={profile.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[44px] px-4 py-2 rounded-control bg-white/10 border border-white/25 hover:bg-white/20 font-mono text-xs text-white inline-flex items-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                <GitHubIcon className="w-3.5 h-3.5" />
+                <span>GitHub</span>
+              </a>
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[44px] px-4 py-2 rounded-control bg-white/10 border border-white/25 hover:bg-white/20 font-mono text-xs text-white inline-flex items-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                <LinkedInIcon className="w-3.5 h-3.5" />
+                <span>LinkedIn</span>
+              </a>
+              <a
+                href={profile.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[44px] px-4 py-2 rounded-control bg-white/10 border border-white/25 hover:bg-white/20 font-mono text-xs text-white inline-flex items-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                <span>Ideato.site</span>
+                <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} />
+              </a>
             </div>
           </div>
-          <div className="xl:col-span-7 min-h-96">
-            <div className="w-full h-full rounded-3xl overflow-hidden flex items-center justify-center relative bg-gradient-to-br from-violet-900/30 via-slate-900/50 to-blue-900/30">
-              {/* Glow effect */}
-              <div 
-                ref={glowRef}
-                className="absolute inset-0 bg-gradient-to-r from-violet-600/20 via-transparent to-blue-500/20 rounded-3xl blur-[60px]"
-              />
-              <img 
-                ref={characterRef}
-                src="/images/contact-cartoon.png" 
-                alt="Contact Character" 
-                className="absolute inset-0 w-full h-full object-cover z-10 drop-shadow-[0_15px_50px_rgba(139,92,246,0.35)] opacity-85 scale-110"
-                style={{ maskImage: 'radial-gradient(ellipse 80% 80% at center, black 50%, transparent 100%)', WebkitMaskImage: 'radial-gradient(ellipse 80% 80% at center, black 50%, transparent 100%)' }}
+
+          {/* Right: Crisp White-Card Message Composer */}
+          <form
+            onSubmit={handleSubmit}
+            className="lg:col-span-7 rounded-card bg-white text-lena-ink p-6 sm:p-8 shadow-xl space-y-5 reveal-up reveal-delay-1"
+            noValidate
+          >
+            <div className="pb-4 border-b border-lena-border">
+              <h3 className="text-xl font-bold text-lena-ink">
+                Send a Direct Message
+              </h3>
+              <p className="text-sm text-lena-muted mt-1">
+                Compose an inquiry directly to {profile.email}.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label
+                  htmlFor="contact-name"
+                  className="block font-mono text-xs uppercase tracking-wider text-lena-muted mb-2"
+                >
+                  Your Name
+                </label>
+                <input
+                  id="contact-name"
+                  type="text"
+                  required
+                  value={form.name}
+                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  placeholder="Enter your name"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 rounded-control bg-lena-bg border border-lena-border text-sm text-lena-ink placeholder:text-lena-muted focus:outline-none focus:border-lena-cobalt transition-colors"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="contact-email"
+                  className="block font-mono text-xs uppercase tracking-wider text-lena-muted mb-2"
+                >
+                  Return Email
+                </label>
+                <input
+                  id="contact-email"
+                  type="email"
+                  required
+                  value={form.email}
+                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  placeholder="name@company.com"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 rounded-control bg-lena-bg border border-lena-border text-sm text-lena-ink placeholder:text-lena-muted focus:outline-none focus:border-lena-cobalt transition-colors"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label
+                htmlFor="contact-message"
+                className="block font-mono text-xs uppercase tracking-wider text-lena-muted mb-2"
+              >
+                Project or Role Brief
+              </label>
+              <textarea
+                id="contact-message"
+                rows={4}
+                required
+                value={form.message}
+                onChange={(e) => setForm({ ...form, message: e.target.value })}
+                placeholder="Tell me about your automation goals, team workflow, or role..."
+                className="w-full px-3.5 py-2.5 rounded-control bg-lena-bg border border-lena-border text-sm text-lena-ink placeholder:text-lena-muted focus:outline-none focus:border-lena-cobalt transition-colors resize-none"
               />
             </div>
-          </div>
+
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+              <button type="submit" className="btn-cobalt">
+                <span>Send Message</span>
+                <ArrowUpRight className="w-4 h-4" strokeWidth={1.75} />
+              </button>
+
+              {feedback.text && (
+                <p
+                  role="status"
+                  className={`font-mono text-xs ${
+                    feedback.error ? "text-red-600" : "text-emerald-700"
+                  }`}
+                >
+                  {feedback.text}
+                </p>
+              )}
+            </div>
+          </form>
         </div>
       </div>
     </section>
   );
-};
-
-export default Contact;
+}
