@@ -44,7 +44,7 @@ export default function AboutMe() {
       id="about"
       className="relative overflow-hidden py-20 md:py-28 bg-lena-stone border-t border-lena-border text-lena-ink"
     >
-      {/* Subtle Background Portrait Watermark */}
+      {/* 70:30 Blurred Background Portrait Watermark */}
       <div
         className="absolute inset-0 pointer-events-none select-none overflow-hidden"
         aria-hidden="true"
@@ -52,10 +52,10 @@ export default function AboutMe() {
         <img
           src={profile.photos.editorial}
           alt=""
-          className="w-full h-full object-cover object-[center_18%] opacity-[0.14] grayscale contrast-110"
+          className="w-full h-full object-cover object-[center_18%] opacity-[0.30] blur-[3px] scale-105 grayscale contrast-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-lena-stone via-lena-stone/75 to-lena-stone/45" />
-        <div className="absolute inset-0 bg-gradient-to-b from-lena-stone/65 via-transparent to-lena-stone/85" />
+        <div className="absolute inset-0 bg-gradient-to-r from-lena-stone/75 via-lena-stone/45 to-lena-stone/25" />
+        <div className="absolute inset-0 bg-gradient-to-b from-lena-stone/50 via-transparent to-lena-stone/65" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -73,14 +73,32 @@ export default function AboutMe() {
           <div className="lg:col-span-5 reveal-up">
             <div className="flex items-start gap-3">
               <div className="flex-1">
-                <div className="relative w-full aspect-[4/5] overflow-hidden rounded-sm bg-lena-stone">
+                <div className="relative w-full aspect-[4/5] overflow-hidden bg-transparent">
                   <img
                     src={profile.photos.about}
                     alt="Black and white editorial portrait of Deepak"
                     className="w-full h-full object-cover object-top"
+                    style={{
+                      maskImage:
+                        "radial-gradient(ellipse 88% 90% at 50% 45%, black 56%, transparent 98%)",
+                      WebkitMaskImage:
+                        "radial-gradient(ellipse 88% 90% at 50% 45%, black 56%, transparent 98%)",
+                    }}
                   />
                   <div
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-lena-stone/45 via-lena-stone/10 to-transparent"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-lena-stone via-lena-stone/40 to-transparent"
+                    aria-hidden="true"
+                  />
+                  <div
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-lena-stone via-lena-stone/45 to-transparent"
+                    aria-hidden="true"
+                  />
+                  <div
+                    className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-lena-stone/75 to-transparent"
+                    aria-hidden="true"
+                  />
+                  <div
+                    className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-lena-stone/75 to-transparent"
                     aria-hidden="true"
                   />
                 </div>
@@ -119,14 +137,14 @@ export default function AboutMe() {
                 I&apos;m Deepak — an AI Pilot &amp; Automation Builder turning manual digital workflows into reliable, SOP-driven execution systems.
               </p>
 
-              <p className="text-base text-lena-muted leading-relaxed">
+              <p className="text-base text-lena-ink/85 leading-relaxed font-medium">
                 {profile.summary}
               </p>
             </div>
 
             {/* Career Objective & MDCA Education */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="p-5 rounded-card bg-lena-bg/95 backdrop-blur-sm border border-lena-border space-y-2">
+              <div className="p-5 rounded-card bg-lena-bg/85 backdrop-blur-md border border-lena-border space-y-2">
                 <div className="font-mono text-[11px] uppercase tracking-wider text-lena-cobalt">
                   Career Objective
                 </div>
@@ -135,7 +153,7 @@ export default function AboutMe() {
                 </p>
               </div>
 
-              <div className="p-5 rounded-card bg-lena-bg/95 backdrop-blur-sm border border-lena-border space-y-3">
+              <div className="p-5 rounded-card bg-lena-bg/85 backdrop-blur-md border border-lena-border space-y-3">
                 <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-lena-cobalt">
                   <GraduationCap className="w-4 h-4" strokeWidth={1.5} />
                   <span>Education</span>
@@ -154,7 +172,7 @@ export default function AboutMe() {
             </div>
 
             {/* Core Strengths */}
-            <div className="p-5 rounded-card bg-lena-bg/95 backdrop-blur-sm border border-lena-border space-y-3">
+            <div className="p-5 rounded-card bg-lena-bg/85 backdrop-blur-md border border-lena-border space-y-3">
               <div className="font-mono text-[11px] uppercase tracking-wider text-lena-muted">
                 Core Operating Strengths
               </div>
