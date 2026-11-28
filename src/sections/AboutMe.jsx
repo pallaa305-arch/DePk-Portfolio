@@ -42,9 +42,23 @@ export default function AboutMe() {
   return (
     <section
       id="about"
-      className="py-20 md:py-28 bg-lena-stone border-t border-lena-border text-lena-ink"
+      className="relative overflow-hidden py-20 md:py-28 bg-lena-stone border-t border-lena-border text-lena-ink"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Subtle Background Portrait Watermark */}
+      <div
+        className="absolute inset-0 pointer-events-none select-none overflow-hidden"
+        aria-hidden="true"
+      >
+        <img
+          src={profile.photos.editorial}
+          alt=""
+          className="w-full h-full object-cover object-[center_18%] opacity-[0.14] grayscale contrast-110"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-lena-stone via-lena-stone/75 to-lena-stone/45" />
+        <div className="absolute inset-0 bg-gradient-to-b from-lena-stone/65 via-transparent to-lena-stone/85" />
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-12 reveal-up">
           <p className="font-mono text-xs uppercase tracking-widest text-lena-cobalt mb-2">
             02 / A Little About Me
@@ -112,7 +126,7 @@ export default function AboutMe() {
 
             {/* Career Objective & MDCA Education */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="p-5 rounded-card bg-lena-bg border border-lena-border space-y-2">
+              <div className="p-5 rounded-card bg-lena-bg/95 backdrop-blur-sm border border-lena-border space-y-2">
                 <div className="font-mono text-[11px] uppercase tracking-wider text-lena-cobalt">
                   Career Objective
                 </div>
@@ -121,7 +135,7 @@ export default function AboutMe() {
                 </p>
               </div>
 
-              <div className="p-5 rounded-card bg-lena-bg border border-lena-border space-y-3">
+              <div className="p-5 rounded-card bg-lena-bg/95 backdrop-blur-sm border border-lena-border space-y-3">
                 <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-lena-cobalt">
                   <GraduationCap className="w-4 h-4" strokeWidth={1.5} />
                   <span>Education</span>
@@ -140,7 +154,7 @@ export default function AboutMe() {
             </div>
 
             {/* Core Strengths */}
-            <div className="p-5 rounded-card bg-lena-bg border border-lena-border space-y-3">
+            <div className="p-5 rounded-card bg-lena-bg/95 backdrop-blur-sm border border-lena-border space-y-3">
               <div className="font-mono text-[11px] uppercase tracking-wider text-lena-muted">
                 Core Operating Strengths
               </div>
@@ -162,59 +176,46 @@ export default function AboutMe() {
               </div>
             </div>
 
-            {/* Wide Candid Editorial Banner + Direct Links */}
-            <div className="space-y-4">
-              <div className="relative w-full aspect-[16/9] sm:h-64 sm:aspect-auto overflow-hidden rounded-control border border-lena-border/60 bg-lena-stone">
-                <img
-                  src={profile.photos.editorial}
-                  alt="Candid black and white portrait of Deepak"
-                  className="w-full h-full object-cover object-center"
-                />
-                <div
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-lena-stone/40 via-transparent to-transparent"
-                  aria-hidden="true"
-                />
-              </div>
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                <span className="font-mono text-xs text-lena-muted">
-                  CONNECT DIRECTLY
-                </span>
-                <div className="flex flex-wrap items-center gap-2">
-                  <a
-                    href={profile.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="min-h-[44px] px-3.5 py-2 rounded-control border border-lena-border bg-lena-bg hover:border-lena-ink text-xs font-mono text-lena-ink inline-flex items-center gap-1.5 transition-colors focus-ring"
-                  >
-                    <GitHubIcon className="w-3.5 h-3.5" />
-                    <span>GitHub</span>
-                  </a>
-                  <a
-                    href={profile.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="min-h-[44px] px-3.5 py-2 rounded-control border border-lena-border bg-lena-bg hover:border-lena-ink text-xs font-mono text-lena-ink inline-flex items-center gap-1.5 transition-colors focus-ring"
-                  >
-                    <LinkedInIcon className="w-3.5 h-3.5" />
-                    <span>LinkedIn</span>
-                  </a>
-                  <a
-                    href={`mailto:${profile.email}`}
-                    className="min-h-[44px] px-3.5 py-2 rounded-control border border-lena-border bg-lena-bg hover:border-lena-ink text-xs font-mono text-lena-ink inline-flex items-center gap-1.5 transition-colors focus-ring"
-                  >
-                    <Mail className="w-3.5 h-3.5" strokeWidth={1.5} />
-                    <span>Email</span>
-                  </a>
-                  <a
-                    href={profile.website}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="min-h-[44px] px-3.5 py-2 rounded-control bg-lena-cobalt text-white hover:bg-lena-cobaltDark text-xs font-mono inline-flex items-center gap-1.5 transition-colors focus-ring"
-                  >
-                    <span>Ideato.site</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} />
-                  </a>
-                </div>
+            {/* Direct Social Links Bar (candid portrait moved to section background watermark) */}
+            <div className="p-4 sm:px-5 sm:py-4 rounded-card border border-lena-border bg-lena-bg/95 backdrop-blur-sm flex flex-wrap items-center justify-between gap-3">
+              <span className="font-mono text-xs text-lena-muted">
+                CONNECT DIRECTLY
+              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                <a
+                  href={profile.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-[44px] px-3.5 py-2 rounded-control border border-lena-border bg-lena-stone/60 hover:border-lena-ink text-xs font-mono text-lena-ink inline-flex items-center gap-1.5 transition-colors focus-ring"
+                >
+                  <GitHubIcon className="w-3.5 h-3.5" />
+                  <span>GitHub</span>
+                </a>
+                <a
+                  href={profile.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-[44px] px-3.5 py-2 rounded-control border border-lena-border bg-lena-stone/60 hover:border-lena-ink text-xs font-mono text-lena-ink inline-flex items-center gap-1.5 transition-colors focus-ring"
+                >
+                  <LinkedInIcon className="w-3.5 h-3.5" />
+                  <span>LinkedIn</span>
+                </a>
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="min-h-[44px] px-3.5 py-2 rounded-control border border-lena-border bg-lena-stone/60 hover:border-lena-ink text-xs font-mono text-lena-ink inline-flex items-center gap-1.5 transition-colors focus-ring"
+                >
+                  <Mail className="w-3.5 h-3.5" strokeWidth={1.5} />
+                  <span>Email</span>
+                </a>
+                <a
+                  href={profile.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-[44px] px-3.5 py-2 rounded-control bg-lena-cobalt text-white hover:bg-lena-cobaltDark text-xs font-mono inline-flex items-center gap-1.5 transition-colors focus-ring"
+                >
+                  <span>Ideato.site</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} />
+                </a>
               </div>
             </div>
           </div>
