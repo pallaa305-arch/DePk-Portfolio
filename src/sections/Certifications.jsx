@@ -1,5 +1,13 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Award, Calendar, CheckCircle2, Maximize2, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  Award,
+  Calendar,
+  CheckCircle2,
+  ExternalLink,
+  Maximize2,
+  X,
+} from "lucide-react";
 import { certifications } from "../data/portfolioData";
 
 export default function Certifications() {
@@ -7,8 +15,11 @@ export default function Certifications() {
 
   const featuredCert =
     certifications.find((cert) => cert.featured) || certifications[0];
-  const standardCerts = certifications.filter(
-    (cert) => cert.id !== featuredCert.id
+  const visualCerts = certifications.filter(
+    (cert) => cert.id !== featuredCert.id && Boolean(cert.image)
+  );
+  const textCerts = certifications.filter(
+    (cert) => cert.id !== featuredCert.id && !cert.image
   );
 
   useEffect(() => {
@@ -124,13 +135,95 @@ export default function Certifications() {
           </div>
         </div>
 
-        {/* 6 Other Certifications in Crisp 3-Col Swiss Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {standardCerts.map((cert, idx) => (
+        {/* 2 Visual Anthropic Certificates */}
+        {visualCerts.length > 0 && (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            {visualCerts.map((cert, idx) => (
+              <div
+                key={cert.id}
+                className={`rounded-card bg-lena-stone border border-lena-border p-5 sm:p-6 flex flex-col justify-between gap-5 reveal-up reveal-delay-${
+                  (idx % 2) + 1
+                }`}
+              >
+                <div className="space-y-4">
+                  <button
+                    type="button"
+                    onClick={() => setLightboxCert(cert)}
+                    className="group block w-full overflow-hidden rounded-control border border-lena-border bg-lena-bg focus-ring text-left"
+                    aria-label={`View full ${cert.title} certificate`}
+                  >
+                    <div className="overflow-hidden bg-white aspect-[4/3]">
+                      <img
+                        src={cert.image}
+                        alt={`${cert.title} certificate issued to Deepak Kumar`}
+                        className="block w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                      />
+                    </div>
+                    <div className="border-t border-lena-border bg-lena-bg px-4 py-2.5 flex items-center justify-between gap-2">
+                      <span className="font-mono text-[11px] text-lena-ink truncate">
+                        {cert.issuer} &middot; ID {cert.credentialId}
+                      </span>
+                      <span className="inline-flex items-center gap-1 font-mono text-[11px] text-lena-cobalt font-medium shrink-0">
+                        <Maximize2 className="w-3.5 h-3.5" strokeWidth={1.5} />
+                        <span>Enlarge</span>
+                      </span>
+                    </div>
+                  </button>
+
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                      <span className="font-mono text-[11px] px-2.5 py-1 rounded-tag bg-lena-cobalt/10 border border-lena-cobalt/30 text-lena-cobalt font-medium">
+                        {cert.issuer} Verified
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 font-mono text-[11px] px-2.5 py-1 rounded-tag bg-lena-bg border border-lena-border text-lena-ink tabular-nums">
+                        <Calendar className="w-3 h-3 text-lena-muted" strokeWidth={1.5} />
+                        <span>{cert.date}</span>
+                      </span>
+                    </div>
+                    <h3 className="text-xl font-bold text-lena-ink tracking-tight">
+                      {cert.title}
+                    </h3>
+                    {cert.highlights?.[0] && (
+                      <p className="text-sm text-lena-muted mt-1.5 leading-relaxed">
+                        {cert.highlights[0]}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-lena-border">
+                  <button
+                    type="button"
+                    onClick={() => setLightboxCert(cert)}
+                    className="btn-cobalt text-xs"
+                  >
+                    <span>View Certificate</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} />
+                  </button>
+                  {cert.verifyUrl && (
+                    <a
+                      href={cert.verifyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="min-h-[44px] px-3.5 py-2 rounded-control border border-lena-border bg-lena-bg hover:border-lena-ink text-xs font-mono text-lena-ink inline-flex items-center gap-1.5 transition-colors focus-ring"
+                    >
+                      <span>Verify Link</span>
+                      <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.5} />
+                    </a>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Remaining Text Certifications in Balanced 2-Col Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {textCerts.map((cert, idx) => (
             <div
               key={cert.id}
               className={`rounded-card bg-lena-stone border border-lena-border p-6 flex flex-col justify-between hover:border-lena-ink/40 transition-colors reveal-up reveal-delay-${
-                (idx % 3) + 1
+                (idx % 2) + 1
               }`}
             >
               <div>
@@ -183,16 +276,30 @@ export default function Certifications() {
                 </h3>
                 <p className="font-mono text-xs text-lena-muted mt-0.5">
                   {lightboxCert.issuer} · {lightboxCert.date}
+                  {lightboxCert.credentialId ? ` · ID ${lightboxCert.credentialId}` : ""}
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => setLightboxCert(null)}
-                aria-label="Close certificate preview"
-                className="touch-target rounded-control border border-lena-border bg-lena-bg text-lena-ink hover:border-lena-ink focus-ring"
-              >
-                <X className="w-4 h-4" strokeWidth={1.75} />
-              </button>
+              <div className="flex items-center gap-2">
+                {lightboxCert.verifyUrl && (
+                  <a
+                    href={lightboxCert.verifyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-h-[40px] px-3 py-1.5 rounded-control border border-lena-border bg-lena-bg hover:border-lena-ink text-xs font-mono text-lena-ink inline-flex items-center gap-1.5 transition-colors focus-ring"
+                  >
+                    <span>Verify</span>
+                    <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.5} />
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setLightboxCert(null)}
+                  aria-label="Close certificate preview"
+                  className="touch-target rounded-control border border-lena-border bg-lena-bg text-lena-ink hover:border-lena-ink focus-ring"
+                >
+                  <X className="w-4 h-4" strokeWidth={1.75} />
+                </button>
+              </div>
             </div>
             <div className="p-4 sm:p-6 bg-lena-stone flex items-center justify-center">
               <img
