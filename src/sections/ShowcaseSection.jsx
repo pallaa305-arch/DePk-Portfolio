@@ -25,6 +25,34 @@ const filterOptions = [
 ];
 
 function ProjectMockup({ project }) {
+  if (project.screenshot) {
+    return (
+      <div className="w-full rounded-card overflow-hidden border border-[#D8D6CF] bg-white shadow-sm">
+        <div className="h-7 px-3 bg-[#F5F4F0] border-b border-[#D8D6CF] flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5">
+            <span className="w-2 h-2 rounded-full bg-[#D8D6CF]" />
+            <span className="w-2 h-2 rounded-full bg-[#D8D6CF]" />
+            <span className="w-2 h-2 rounded-full bg-lena-cobalt" />
+          </div>
+          <span className="font-mono text-[10px] text-lena-muted truncate">
+            {project.domainLabel || project.liveUrl}
+          </span>
+          <span className="font-mono text-[9px] uppercase tracking-wider text-lena-emerald">
+            Live
+          </span>
+        </div>
+        <div className="aspect-[16/10] w-full overflow-hidden bg-lena-sand/40">
+          <img
+            src={project.screenshot}
+            alt={`${project.title} live website screenshot`}
+            loading="lazy"
+            className="w-full h-full object-cover object-top transition-transform duration-500 ease-swiss group-hover:scale-[1.02]"
+          />
+        </div>
+      </div>
+    );
+  }
+
   switch (project.id) {
     case "ideato-site":
       return (
@@ -547,7 +575,7 @@ export default function ShowcaseSection() {
                   <button
                     type="button"
                     onClick={() => setInspectedProject(project)}
-                    className="w-full text-left focus-ring rounded-card transition-transform duration-300 ease-swiss hover:-translate-y-0.5"
+                    className="group w-full text-left focus-ring rounded-card transition-transform duration-300 ease-swiss hover:-translate-y-0.5"
                     aria-label={`Inspect architecture for ${project.title}`}
                   >
                     <ProjectMockup project={project} />
@@ -562,9 +590,19 @@ export default function ShowcaseSection() {
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-4">
-                      <span className="font-mono text-xs text-lena-muted tabular-nums">
-                        /0{idx + 1}
-                      </span>
+                      <div className="flex items-center gap-2.5">
+                        {project.logo && (
+                          <img
+                            src={project.logo}
+                            alt=""
+                            aria-hidden="true"
+                            className="w-7 h-7 rounded-lg bg-white border border-lena-border p-1 object-contain shrink-0"
+                          />
+                        )}
+                        <span className="font-mono text-xs text-lena-muted tabular-nums">
+                          /0{idx + 1}
+                        </span>
+                      </div>
                       <span className="font-mono text-[11px] uppercase tracking-[0.08em] px-2.5 py-1 rounded-tag bg-lena-stone border border-lena-border text-lena-ink">
                         {project.category}
                       </span>
@@ -740,12 +778,22 @@ export default function ShowcaseSection() {
                 <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-lena-cobalt">
                   System Architecture &middot; {inspectedProject.category}
                 </div>
-                <h3
-                  id="arch-modal-title"
-                  className="text-[20px] font-bold text-lena-ink truncate mt-0.5"
-                >
-                  {inspectedProject.title}
-                </h3>
+                <div className="flex items-center gap-2.5 mt-1 min-w-0">
+                  {inspectedProject.logo && (
+                    <img
+                      src={inspectedProject.logo}
+                      alt=""
+                      aria-hidden="true"
+                      className="w-7 h-7 rounded-lg bg-white border border-lena-border p-1 object-contain shrink-0"
+                    />
+                  )}
+                  <h3
+                    id="arch-modal-title"
+                    className="text-[20px] font-bold text-lena-ink truncate"
+                  >
+                    {inspectedProject.title}
+                  </h3>
+                </div>
               </div>
 
               <button

@@ -171,32 +171,120 @@ export const pipelineSteps = [
 export const projects = [
   {
     id: "ideato-site",
-    title: "IdeaTo (ideato.site)",
+    title: "IdeaTo (www.ideato.site)",
+    domainLabel: "ideato.site",
+    logo: "/images/projects/logos/ideato.svg",
+    screenshot: "/images/projects/ideato.png",
     category: "Web Platforms",
     summary:
-      "Developer collaboration platform that turns project ideas into reality with AI-powered roadmaps and builder discovery.",
+      "Social & Build Network for Developers — share project ideas, generate AI architecture roadmaps, match by tech stack, and ship together in real-time Build Rooms.",
     problem:
-      "Builders and solo developers often have promising software ideas but lack structured execution roadmaps and aligned collaborators.",
+      "GitHub starts only after code exists, Discord pitches get buried in chat noise, and LinkedIn focuses on job hunting rather than matching developers to validate ideas and ship MVPs.",
     solution:
-      "Built IdeaTo (ideato.site) — a dedicated web platform where creators post ideas, generate AI-powered build roadmaps, find collaborators, and ship together.",
-    tags: ["ideato.site", "AI Roadmaps", "Developer Community", "Web Platform"],
-    liveUrl: "https://ideato.site/",
+      "Built IdeaTo (www.ideato.site) as the pre-repo build layer: developers publish blueprints, generate AI sprint roadmaps, explore starter templates, and co-build inside a live Yjs CRDT collaborative workspace.",
+    tags: ["React", "Firebase", "WebSockets / Yjs", "AI Roadmaps", "Build Rooms"],
+    liveUrl: "https://www.ideato.site/",
     githubUrl: null,
     architecture: {
-      trigger: "Creator submits a project idea or explores open builds on ideato.site",
-      coreLoop: "Idea framing -> AI-powered roadmap generation -> collaborator matching & build workspace",
-      stack: "Full-Stack Web Platform, AI Roadmap Engine, Live Custom Domain (ideato.site)",
-      safeguard: "Structured project briefs keep scopes actionable so teams move cleanly from idea to ship",
+      trigger: "Developer posts an idea blueprint or enters an active Build Room on ideato.site",
+      coreLoop: "Idea post -> AI architecture roadmap -> stack-matched collaborators -> real-time Yjs CRDT Build Room",
+      stack: "React, Firebase / Firestore, WebSockets (Yjs 13.6 CRDT sync), AI Roadmap Engine",
+      safeguard: "Structured blueprints, security rules, and sub-20ms cursor/state sync keep remote co-building organized",
     },
     highlights: [
-      "Live web platform at ideato.site connecting builders from idea to reality",
-      "Generates AI-powered execution roadmaps tailored to project goals",
-      "Built for posting project concepts, finding collaborators, and building together",
+      "Pre-repo Social & Build Network featuring Blueprints, Developer Profiles, Starter Templates, and Live Rooms",
+      "Realtime Collaborative Workspace powered by Yjs CRDT WebSocket sync (~12ms latency) and live cursor presence",
+      "AI architecture roadmap generator pairs raw project concepts with stack-matched co-builders",
+    ],
+  },
+  {
+    id: "people-os",
+    title: "PeopleOS — HR Operations",
+    domainLabel: "peopleos-hr.onrender.com",
+    logo: "/images/projects/logos/peopleos.svg",
+    screenshot: "/images/projects/peopleos.png",
+    category: "AI & Software",
+    summary:
+      "Indian HR & People Ops platform uniting verified employee dossiers, multilingual KYC document OCR, attendance-linked statutory India payroll, and strict role-based privacy in one ledger.",
+    problem:
+      "Modern Indian HR teams juggle scattered spreadsheets for onboarding, manual Aadhaar/PAN verification, complex PF/ESI/PT/TDS compliance, and leaky salary permissions.",
+    solution:
+      "Built PeopleOS (peopleos-hr.onrender.com) with automated multilingual document OCR, statutory FY 2025-26 India payroll, Kanban ATS hiring workflows, Employee Self-Service, and isolated Sandbox Demo accounts.",
+    tags: ["Document OCR", "India Statutory Payroll", "Kanban ATS", "RBAC & Vault", "HR AI Assistant"],
+    liveUrl: "https://peopleos-hr.onrender.com/",
+    githubUrl: null,
+    architecture: {
+      trigger: "KYC document packet upload, attendance check-in, or monthly payroll run inside tenant workspace",
+      coreLoop: "Multilingual OCR + SHA-256 dedupe -> attendance & leave calc -> EPF/ESI/PT/TDS payroll & payslip PDFs",
+      stack: "Multi-tenant Web App, Document OCR Pipeline, AES-256-GCM PII Vault, SMTP & WhatsApp Workflows",
+      safeguard: "Strict tenant RBAC, salary privacy scoping, shortfall review guards, and immutable audit logs",
+    },
+    highlights: [
+      "Multilingual Document OCR ingests Aadhaar, PAN, bank proofs, and resumes with SHA-256 deduplication",
+      "Automated India Statutory Payroll covering EPF, ESI, state PT, FY 2025-26 New Regime TDS (87A rebate), and payslip PDFs",
+      "Includes Sandbox Demo Mode (HR Admin & Manager sample views), biometric/GPS ESS portal, and policy-grounded HR AI Q&A",
+    ],
+  },
+  {
+    id: "edu-assist-ai",
+    title: "EduAssist AI (Academic Scholar 2.0)",
+    domainLabel: "edu-assist-ai.onrender.com",
+    logo: "/images/projects/logos/eduassist.svg",
+    screenshot: "/images/projects/eduassist.png",
+    category: "Web Platforms",
+    summary:
+      "The Digital Atheneum — an academic AI workspace for searching scholarly concepts, turning messy notes into structured drafts, generating quizzes/flashcards, and running PDF & Knockout AI paper tools.",
+    problem:
+      "Students and researchers waste hours switching between disconnected search tabs, PDF splitters, flashcard makers, and generic chatbots while studying dense scholarly material.",
+    solution:
+      "Built EduAssist AI (edu-assist-ai.onrender.com) — bringing Academic Search, File Creator, Tests & Quizzes, PDF Tools, and Knockout AI deep reasoning together in one focused study workspace.",
+    tags: ["React", "Vite", "Academic Search", "PDF Tools", "Knockout AI"],
+    liveUrl: "https://edu-assist-ai.onrender.com/",
+    githubUrl: "https://github.com/pallaa305-arch/Edu-Assist-AI",
+    architecture: {
+      trigger: "Student query, uploaded notes, or dense scholarly PDF inside EduAssist AI workspace",
+      coreLoop: "Academic search / PDF ingestion -> Gemini & Knockout AI processing -> summaries, outlines, flashcards & quizzes",
+      stack: "React, Vite, AI Reasoning Engine, PDF Processing Tools, Render Deployment",
+      safeguard: "Ad-free authenticated workspace, account workflows, and structured outline verification",
+    },
+    highlights: [
+      "Academic Search filters scholarly concepts through a clean, student-first AI interface",
+      "File Creator & Tests/Quizzes turn raw lecture notes into Thesis Outlines, summaries, flashcards, and practice sheets",
+      "Built-in PDF Tools (split, unlock, summarize, restructure) paired with Knockout AI for dense research papers",
+    ],
+  },
+  {
+    id: "goodmemories",
+    title: "GoodMemories — Event Decorators",
+    domainLabel: "goodmemories-ufjj.onrender.com",
+    logo: "/images/projects/logos/goodmemories.png",
+    screenshot: "/images/projects/goodmemories.png",
+    category: "Web Platforms",
+    summary:
+      "Event decoration & party planning website for Bahadurgarh & Delhi NCR (160+ events, 4.9★ rated) — showcasing custom balloon & floral setups, transparent ₹3,499+ packages, and express 3–4 hr booking.",
+    problem:
+      "Local event decoration customers face opaque pricing, slow manual quotes, and scattered gallery inspiration across WhatsApp chats.",
+    solution:
+      "Built the GoodMemories web platform (goodmemories-ufjj.onrender.com) with categorized decor catalogs (Birthday, Anniversary, Wedding, Baby Shower, Proposal, Corporate), upfront pricing, 4-step booking flow, and instant Call/WhatsApp leads.",
+    tags: ["Event Booking UI", "Package Catalog", "WhatsApp Leads", "Responsive Web"],
+    liveUrl: "https://goodmemories-ufjj.onrender.com/",
+    githubUrl: null,
+    architecture: {
+      trigger: "Customer browses occasion category (Birthday, Anniversary, Wedding) or selects a curated decor package",
+      coreLoop: "Choose Theme -> Share Venue & Date -> Express 3–4hr Setup Dispatch -> Pay on Completion",
+      stack: "Full-Stack Web Platform, Filterable Package Catalog, Direct WhatsApp & Call Lead Funnel",
+      safeguard: "Upfront transparent ₹ pricing and guided 4-step booking prevent drop-offs and quote confusion",
+    },
+    highlights: [
+      "Live production site serving Bahadurgarh & Delhi NCR with 160+ delivered events and a 4.9★ rating",
+      "Filterable service catalog covering Birthday, Anniversary, Wedding, Baby Shower, Proposal & Corporate setups",
+      "Same-day 3–4 hour express booking workflow with transparent pricing (starting at ₹3,499) and instant WhatsApp integration",
     ],
   },
   {
     id: "zuzu-hermes",
     title: "ZUZU — Personal AI Assistant (via Hermes)",
+    domainLabel: "hermes-agent · zuzu",
     category: "AI & Software",
     summary:
       "My personal AI assistant built through Hermes — places calls, executes every daily task autonomously, and responds to hands-free voice commands.",
@@ -218,80 +306,6 @@ export const projects = [
       "Supports natural voice commands for fast hands-free control and delegation",
       "Autonomous calling workflow handles phone outreach and coordination tasks",
       "Paired with open-source Hermes Model-Routing plugin for resilient multi-provider inference",
-    ],
-  },
-  {
-    id: "people-os",
-    title: "People OS",
-    category: "AI & Software",
-    summary:
-      "Custom people and operations software built to organize workflows, team coordination, and daily execution tracking in one unified system.",
-    problem:
-      "Managing people workflows, responsibilities, and operational updates across scattered chats and sheets creates delays and missed follow-ups.",
-    solution:
-      "Created People OS as a structured operating interface that centralizes people records, task ownership, and operational clarity.",
-    tags: ["People OS", "Operations Software", "Workflow Tracking", "System Design"],
-    liveUrl: null,
-    githubUrl: null,
-    architecture: {
-      trigger: "Role assignment, check-in, or workflow status update inside People OS",
-      coreLoop: "Structured people directory -> active task routing -> status & accountability view",
-      stack: "Custom Web Software, Modular Workflow Architecture",
-      safeguard: "Clear ownership boundaries and structured records prevent operational blind spots",
-    },
-    highlights: [
-      "Centralizes people coordination, active workflows, and accountability",
-      "Designed for clean day-to-day operational visibility without tool clutter",
-      "Built to mirror real execution rhythms instead of rigid legacy HR forms",
-    ],
-  },
-  {
-    id: "edu-assist-ai",
-    title: "Edu-Assist-AI",
-    category: "Web Platforms",
-    summary: "AI-powered education assistant with Gemini integration built with React and Vite.",
-    problem:
-      "Students needed fast, structured academic assistance, concept explanations, and study support outside classroom hours.",
-    solution:
-      "Built an interactive React + Vite education assistant integrated with the Gemini API to deliver guided explanations and study workflows.",
-    tags: ["React", "Vite", "Gemini API", "JavaScript"],
-    liveUrl: "https://edu-assist-ai.onrender.com/",
-    githubUrl: "https://github.com/pallaa305-arch/Edu-Assist-AI",
-    architecture: {
-      trigger: "Student query / topic prompt in React interface",
-      coreLoop: "Structured prompt assembly -> Gemini API inference -> formatted study response",
-      stack: "React, Vite, Gemini API, Render deployment",
-      safeguard: "Input validation and clean fallback handling on API latency",
-    },
-    highlights: [
-      "Live production deployment accessible via Render",
-      "Gemini API integration for responsive educational Q&A",
-      "Lightweight React + Vite frontend architecture",
-    ],
-  },
-  {
-    id: "goodmemories",
-    title: "Goodmemories",
-    category: "Web Platforms",
-    summary:
-      "Dedicated memory-keeping software built to capture, organize, and revisit meaningful moments in a calm, distraction-free experience.",
-    problem:
-      "Meaningful personal moments get buried across noisy camera rolls, messaging threads, and fragmented folders.",
-    solution:
-      "Built Goodmemories as a focused digital space to store, curate, and revisit memories with clean structure and intent.",
-    tags: ["Goodmemories", "Web App", "Personal Software", "UX Design"],
-    liveUrl: null,
-    githubUrl: null,
-    architecture: {
-      trigger: "Saving a memory entry, note, or milestone snapshot",
-      coreLoop: "Capture & tag -> chronological memory organization -> curated recall view",
-      stack: "Web Application, Structured Memory Store, Clean Editorial UI",
-      safeguard: "Minimalist structure keeps personal archives fast to browse and clutter-free",
-    },
-    highlights: [
-      "Purpose-built around calm, intentional personal memory archiving",
-      "Clean organization makes past moments easy to revisit without social feed noise",
-      "Crafted as lightweight, everyday personal software",
     ],
   },
 ];
@@ -464,7 +478,7 @@ export const experiences = [
     type: "Independent Operations",
     bullets: [
       "Built ZUZU via Hermes — a voice-command personal AI assistant that places calls and executes end-to-end daily tasks",
-      "Shipped web & software systems including IdeaTo (ideato.site), People OS, Edu-Assist-AI, and Goodmemories",
+      "Shipped live web platforms including IdeaTo (www.ideato.site), PeopleOS HR & Statutory Payroll, EduAssist AI, and GoodMemories Event Decorators",
       "Implemented listing quality framework and automated execution pipelines across digital operations",
       "Reduced breakdown during long runs using browser tab hygiene and gateway recovery SOPs",
     ],
