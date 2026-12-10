@@ -1,15 +1,185 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, CheckCircle2, Layers, ShieldCheck, X } from "lucide-react";
-import { projects } from "../data/portfolioData";
+import {
+  ArrowUpRight,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  Layers,
+  ShieldCheck,
+  X,
+} from "lucide-react";
+import { earlierProjects, projects } from "../data/portfolioData";
 
 const filterOptions = [
-  { id: "all", label: "All", count: "07" },
-  { id: "GitHub", label: "GitHub Repos", count: "03" },
-  { id: "Automation", label: "Automation Systems", count: "04" },
+  { id: "all", label: "All", count: String(projects.length).padStart(2, "0") },
+  {
+    id: "Web Platforms",
+    label: "Web Platforms",
+    count: String(projects.filter((p) => p.category === "Web Platforms").length).padStart(2, "0"),
+  },
+  {
+    id: "AI & Software",
+    label: "AI & Software",
+    count: String(projects.filter((p) => p.category === "AI & Software").length).padStart(2, "0"),
+  },
 ];
 
 function ProjectMockup({ project }) {
   switch (project.id) {
+    case "ideato-site":
+      return (
+        <svg viewBox="0 0 420 210" className="w-full h-auto" fill="none" aria-hidden="true">
+          <rect x="8" y="8" width="404" height="194" rx="10" fill="#FFFFFF" stroke="#D8D6CF" />
+          <rect x="8" y="8" width="404" height="30" rx="10" fill="#F5F4F0" />
+          <circle cx="26" cy="23" r="4" fill="#D8D6CF" />
+          <circle cx="40" cy="23" r="4" fill="#D8D6CF" />
+          <circle cx="54" cy="23" r="4" fill="#2D4BFF" />
+          <text x="74" y="27" fill="#6E6D68" fontSize="10" fontFamily="JetBrains Mono, monospace">
+            https://ideato.site — IdeaTo Platform
+          </text>
+          <rect x="24" y="52" width="176" height="134" rx="8" fill="#F5F4F0" stroke="#D8D6CF" />
+          <text x="36" y="72" fill="#2D4BFF" fontSize="9" fontFamily="JetBrains Mono, monospace">
+            IDEA TO REALITY
+          </text>
+          <text x="36" y="92" fill="#1F1F1F" fontSize="12" fontWeight="700" fontFamily="Manrope, sans-serif">
+            AI Build Roadmap
+          </text>
+          {["01 / Scope & Architecture", "02 / Collaborator Match", "03 / Milestone Ship"].map((step, i) => (
+            <g key={step} transform={`translate(36, ${106 + i * 24})`}>
+              <rect width="152" height="18" rx="4" fill="#FFFFFF" stroke={i === 0 ? "#2D4BFF" : "#D8D6CF"} strokeOpacity={i === 0 ? "0.45" : "1"} />
+              <text x="8" y="12" fill="#1F1F1F" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
+                {step}
+              </text>
+            </g>
+          ))}
+          <rect x="212" y="52" width="184" height="134" rx="8" fill="#EAE9E4" fillOpacity="0.55" stroke="#D8D6CF" />
+          <text x="226" y="72" fill="#6E6D68" fontSize="9" fontFamily="JetBrains Mono, monospace">
+            COMMUNITY COLLABORATORS
+          </text>
+          {[
+            { role: "Full-Stack Builder", status: "Active" },
+            { role: "AI Engineer", status: "Matched" },
+            { role: "Product Designer", status: "Ready" },
+          ].map((item, i) => (
+            <g key={item.role} transform={`translate(226, ${84 + i * 32})`}>
+              <rect width="156" height="24" rx="5" fill="#FFFFFF" stroke="#D8D6CF" />
+              <text x="10" y="15" fill="#1F1F1F" fontSize="9" fontWeight="600" fontFamily="Manrope, sans-serif">
+                {item.role}
+              </text>
+              <text x="114" y="15" fill="#10B981" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
+                {item.status}
+              </text>
+            </g>
+          ))}
+        </svg>
+      );
+
+    case "zuzu-hermes":
+      return (
+        <svg viewBox="0 0 420 210" className="w-full h-auto" fill="none" aria-hidden="true">
+          <rect x="8" y="8" width="404" height="194" rx="10" fill="#141416" stroke="#2B2B30" />
+          <rect x="24" y="22" width="128" height="20" rx="10" fill="#2D4BFF" fillOpacity="0.18" stroke="#2D4BFF" strokeOpacity="0.5" />
+          <circle cx="36" cy="32" r="3.5" fill="#10B981" />
+          <text x="46" y="35" fill="#FFFFFF" fontSize="9" fontFamily="JetBrains Mono, monospace">
+            ZUZU · HERMES CORE
+          </text>
+          <text x="282" y="35" fill="#10B981" fontSize="9" fontFamily="JetBrains Mono, monospace">
+            VOICE + CALL READY
+          </text>
+          <rect x="24" y="54" width="180" height="132" rx="8" fill="#1F1F23" stroke="#2F2F36" />
+          <text x="36" y="74" fill="#9E9CA5" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
+            VOICE COMMAND INPUT
+          </text>
+          {[18, 34, 24, 46, 28, 40, 20, 32, 22, 36, 18].map((h, i) => (
+            <rect
+              key={i}
+              x={38 + i * 13}
+              y={114 - h / 2}
+              width="6"
+              height={h}
+              rx="3"
+              fill={i % 2 === 0 ? "#2D4BFF" : "#10B981"}
+              fillOpacity="0.9"
+            />
+          ))}
+          <rect x="36" y="150" width="156" height="24" rx="5" fill="#141416" stroke="#2F2F36" />
+          <text x="44" y="165" fill="#E3DDD3" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
+            &quot;ZUZU, place call &amp; run task&quot;
+          </text>
+          <rect x="216" y="54" width="180" height="132" rx="8" fill="#1F1F23" stroke="#2F2F36" />
+          <text x="228" y="74" fill="#9E9CA5" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
+            AUTONOMOUS DISPATCH
+          </text>
+          {["Outbound Voice Call", "Personal Task Ops", "Hermes Model-Routing"].map((row, i) => (
+            <g key={row} transform={`translate(228, ${86 + i * 32})`}>
+              <rect width="156" height="24" rx="5" fill="#141416" stroke={i === 0 ? "#10B981" : "#2F2F36"} strokeOpacity={i === 0 ? "0.6" : "1"} />
+              <circle cx="14" cy="12" r="3" fill={i === 0 ? "#10B981" : "#2D4BFF"} />
+              <text x="24" y="15" fill="#FFFFFF" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
+                {row}
+              </text>
+            </g>
+          ))}
+        </svg>
+      );
+
+    case "people-os":
+      return (
+        <svg viewBox="0 0 420 210" className="w-full h-auto" fill="none" aria-hidden="true">
+          <rect x="8" y="8" width="404" height="194" rx="10" fill="#FFFFFF" stroke="#D8D6CF" />
+          <rect x="8" y="8" width="404" height="30" rx="10" fill="#F5F4F0" />
+          <text x="24" y="27" fill="#1F1F1F" fontSize="10" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+            PEOPLE OS · WORKSPACE
+          </text>
+          <rect x="24" y="52" width="118" height="134" rx="8" fill="#F5F4F0" stroke="#D8D6CF" />
+          {["Directory", "Task Owners", "Daily Ops", "Follow-Ups"].map((nav, i) => (
+            <g key={nav} transform={`translate(34, ${64 + i * 28})`}>
+              <rect width="98" height="22" rx="5" fill={i === 0 ? "#2D4BFF" : "#FFFFFF"} fillOpacity={i === 0 ? "0.12" : "1"} stroke={i === 0 ? "#2D4BFF" : "#D8D6CF"} strokeOpacity={i === 0 ? "0.4" : "1"} />
+              <text x="10" y="14" fill={i === 0 ? "#2D4BFF" : "#1F1F1F"} fontSize="9" fontFamily="JetBrains Mono, monospace">
+                {nav}
+              </text>
+            </g>
+          ))}
+          <rect x="154" y="52" width="242" height="134" rx="8" fill="#EAE9E4" fillOpacity="0.5" stroke="#D8D6CF" />
+          {[
+            { name: "Operations Track", state: "On Schedule", color: "#10B981" },
+            { name: "Coordination Queue", state: "Assigned", color: "#2D4BFF" },
+            { name: "Daily Check-In", state: "Verified", color: "#10B981" },
+          ].map((card, i) => (
+            <g key={card.name} transform={`translate(168, ${66 + i * 38})`}>
+              <rect width="214" height="28" rx="6" fill="#FFFFFF" stroke="#D8D6CF" />
+              <text x="12" y="18" fill="#1F1F1F" fontSize="9.5" fontWeight="600" fontFamily="Manrope, sans-serif">
+                {card.name}
+              </text>
+              <rect x="142" y="6" width="62" height="16" rx="8" fill={card.color} fillOpacity="0.14" />
+              <text x="149" y="17" fill={card.color} fontSize="8" fontFamily="JetBrains Mono, monospace">
+                {card.state}
+              </text>
+            </g>
+          ))}
+        </svg>
+      );
+
+    case "goodmemories":
+      return (
+        <svg viewBox="0 0 420 210" className="w-full h-auto" fill="none" aria-hidden="true">
+          <rect x="8" y="8" width="404" height="194" rx="10" fill="#FFFFFF" stroke="#D8D6CF" />
+          <rect x="8" y="8" width="404" height="30" rx="10" fill="#F5F4F0" />
+          <text x="24" y="27" fill="#1F1F1F" fontSize="10" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+            GOODMEMORIES · ARCHIVE
+          </text>
+          {[0, 1, 2].map((col) => (
+            <g key={col} transform={`translate(${24 + col * 128}, 52)`}>
+              <rect width="116" height="134" rx="8" fill="#F5F4F0" stroke="#D8D6CF" />
+              <rect x="10" y="10" width="96" height="62" rx="6" fill={col === 1 ? "#2D4BFF" : "#E3DDD3"} fillOpacity={col === 1 ? "0.15" : "0.7"} />
+              <circle cx="58" cy="41" r="14" fill="#FFFFFF" stroke="#D8D6CF" />
+              <rect x="10" y="84" width="74" height="8" rx="4" fill="#1F1F1F" fillOpacity="0.75" />
+              <rect x="10" y="98" width="94" height="6" rx="3" fill="#6E6D68" fillOpacity="0.45" />
+              <rect x="10" y="110" width="60" height="6" rx="3" fill="#6E6D68" fillOpacity="0.35" />
+            </g>
+          ))}
+        </svg>
+      );
+
     case "edu-assist-ai":
       return (
         <svg viewBox="0 0 420 210" className="w-full h-auto" fill="none" aria-hidden="true">
@@ -250,6 +420,7 @@ function ProjectMockup({ project }) {
 export default function ShowcaseSection() {
   const sectionRef = useRef(null);
   const [activeFilter, setActiveFilter] = useState("all");
+  const [showMoreProjects, setShowMoreProjects] = useState(false);
   const [inspectedProject, setInspectedProject] = useState(null);
 
   const filteredProjects =
@@ -314,7 +485,7 @@ export default function ShowcaseSection() {
               Ideas made tangible.
             </h2>
             <p className="text-[15px] md:text-[16px] text-lena-muted mt-3 max-w-[560px]">
-              Production GitHub repositories and end-to-end AI automation pipelines — inspect the architecture, problem framing, and live builds.
+              Flagship websites, personal AI systems, and software builds — inspect the architecture, problem framing, and live platforms.
             </p>
           </div>
 
@@ -354,8 +525,7 @@ export default function ShowcaseSection() {
         {/* Editorial Showcase Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {filteredProjects.map((project, idx) => {
-            const isHeroFeature =
-              (activeFilter === "all" || activeFilter === "GitHub") && idx === 0;
+            const isHeroFeature = activeFilter === "all" && idx === 0;
 
             return (
               <article
@@ -459,6 +629,94 @@ export default function ShowcaseSection() {
               </article>
             );
           })}
+        </div>
+
+        {/* Earlier / Previously Listed Systems & Workflows ("See More" Point-Wise Drawer) */}
+        <div className="mt-10 pt-8 border-t border-lena-border">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.14em] text-lena-muted">
+                Archive / Earlier Automation &amp; Tools ({String(earlierProjects.length).padStart(2, "0")})
+              </p>
+              <p className="text-sm text-lena-ink/80 mt-1">
+                Previously featured websites, GitHub utilities, and repeatable SOP workflows.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setShowMoreProjects((prev) => !prev)}
+              aria-expanded={showMoreProjects}
+              aria-controls="earlier-projects-list"
+              className="btn-editorial-outline text-[13px] px-4 shrink-0 self-start sm:self-auto focus-ring"
+            >
+              <span>{showMoreProjects ? "Hide Earlier Work" : `See More (${String(earlierProjects.length).padStart(2, "0")})`}</span>
+              {showMoreProjects ? (
+                <ChevronUp className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+              ) : (
+                <ChevronDown className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+              )}
+            </button>
+          </div>
+
+          {showMoreProjects && (
+            <div
+              id="earlier-projects-list"
+              className="mt-6 rounded-panel border border-lena-border bg-lena-stone/55 divide-y divide-lena-border"
+            >
+              <ol className="divide-y divide-lena-border">
+                {earlierProjects.map((item, idx) => (
+                  <li
+                    key={item.id}
+                    className="p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4"
+                  >
+                    <div className="flex items-start gap-3.5 min-w-0">
+                      <span className="font-mono text-xs text-lena-cobalt pt-1 shrink-0 tabular-nums">
+                        {String(idx + 1).padStart(2, "0")}.
+                      </span>
+                      <div className="min-w-0 space-y-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h3 className="text-[15px] font-bold text-lena-ink">
+                            {item.title}
+                          </h3>
+                          <span className="font-mono text-[10px] uppercase tracking-[0.1em] px-2 py-0.5 rounded-pill border border-lena-border bg-lena-bg text-lena-muted">
+                            {item.category}
+                          </span>
+                        </div>
+                        <p className="text-[13.5px] leading-relaxed text-lena-muted">
+                          {item.summary}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-3 pl-7 md:pl-0 shrink-0">
+                      {item.githubUrl && (
+                        <a
+                          href={item.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="min-h-[40px] px-3 inline-flex items-center gap-1 rounded-control border border-lena-border bg-white text-[12px] font-medium text-lena-ink hover:border-lena-ink transition-colors focus-ring"
+                        >
+                          <span>GitHub</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
+                        </a>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => setInspectedProject(item)}
+                        className="min-h-[40px] px-2.5 inline-flex items-center gap-1 text-[12px] font-semibold text-lena-ink hover:text-lena-cobalt transition-colors focus-ring rounded"
+                      >
+                        <span className="border-b border-lena-ink/40 hover:border-lena-cobalt pb-0.5">
+                          Details
+                        </span>
+                        <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
+                      </button>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
         </div>
       </div>
 

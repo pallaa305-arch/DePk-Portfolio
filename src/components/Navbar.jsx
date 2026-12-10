@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Check, Copy, Menu, X } from "lucide-react";
-import { profile } from "../data/portfolioData";
+import { profile, projects } from "../data/portfolioData";
 
 const navItems = [
-  { label: "WORK", count: "07", href: "#work" },
+  { label: "WORK", count: String(projects.length).padStart(2, "0"), href: "#work" },
   { label: "ABOUT", href: "#about" },
   { label: "EXPERIENCE", href: "#experience" },
   { label: "CERTIFICATES", href: "#certifications" },

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   Activity,
+  Briefcase,
   Calendar,
   CheckCircle2,
   Code2,
@@ -260,12 +261,16 @@ export default function Experience() {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {experiences.map((exp, idx) => {
-              const Icon = idx === 0 ? Terminal : Layers;
+              const Icon = exp.current ? Briefcase : idx === 1 ? Terminal : Layers;
               return (
                 <article
                   key={exp.id}
-                  className={`rounded-card bg-lena-darkCard border border-white/10 p-6 sm:p-7 space-y-5 reveal-up reveal-delay-${
+                  className={`rounded-card bg-lena-darkCard border p-6 sm:p-7 space-y-5 reveal-up reveal-delay-${
                     idx + 1
+                  } ${
+                    exp.current
+                      ? "lg:col-span-2 border-lena-emerald/35"
+                      : "border-white/10"
                   }`}
                 >
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b border-white/10">
@@ -274,16 +279,23 @@ export default function Experience() {
                         <Icon className="w-5 h-5" strokeWidth={1.5} />
                       </div>
                       <div>
-                        <h4 className="text-lg font-semibold text-white leading-snug">
-                          {exp.role}
-                        </h4>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h4 className="text-lg font-semibold text-white leading-snug">
+                            {exp.role}
+                          </h4>
+                          {exp.current && (
+                            <span className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-tag bg-lena-emerald/15 text-lena-emerald border border-lena-emerald/30">
+                              Active
+                            </span>
+                          )}
+                        </div>
                         <span className="font-mono text-xs text-white/55">
                           {exp.type}
                         </span>
                       </div>
                     </div>
 
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-tag bg-lena-dark border border-white/10 font-mono text-xs text-lena-emerald tabular-nums self-start">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-tag bg-lena-dark border border-white/10 font-mono text-xs text-lena-emerald tabular-nums self-start shrink-0 whitespace-nowrap">
                       <Calendar className="w-3.5 h-3.5" strokeWidth={1.5} />
                       <span>{exp.period}</span>
                     </span>

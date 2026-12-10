@@ -42,14 +42,14 @@ export const heroMetrics = [
   {
     id: "active-ops",
     value: "2024–Present",
-    label: "Active AI Ops",
-    detail: "Independent & project-based delivery",
+    label: "Active AI & Ops",
+    detail: "Build My Insurance Advisors & builds",
   },
   {
     id: "systems-repos",
-    value: "7+",
-    label: "Systems & Repos",
-    detail: "GitHub tools & automation workflows",
+    value: "11+",
+    label: "Apps & Systems",
+    detail: "5 flagship builds + 6 workflows",
   },
   {
     id: "verified-certs",
@@ -170,9 +170,85 @@ export const pipelineSteps = [
 
 export const projects = [
   {
+    id: "ideato-site",
+    title: "IdeaTo (ideato.site)",
+    category: "Web Platforms",
+    summary:
+      "Developer collaboration platform that turns project ideas into reality with AI-powered roadmaps and builder discovery.",
+    problem:
+      "Builders and solo developers often have promising software ideas but lack structured execution roadmaps and aligned collaborators.",
+    solution:
+      "Built IdeaTo (ideato.site) — a dedicated web platform where creators post ideas, generate AI-powered build roadmaps, find collaborators, and ship together.",
+    tags: ["ideato.site", "AI Roadmaps", "Developer Community", "Web Platform"],
+    liveUrl: "https://ideato.site/",
+    githubUrl: null,
+    architecture: {
+      trigger: "Creator submits a project idea or explores open builds on ideato.site",
+      coreLoop: "Idea framing -> AI-powered roadmap generation -> collaborator matching & build workspace",
+      stack: "Full-Stack Web Platform, AI Roadmap Engine, Live Custom Domain (ideato.site)",
+      safeguard: "Structured project briefs keep scopes actionable so teams move cleanly from idea to ship",
+    },
+    highlights: [
+      "Live web platform at ideato.site connecting builders from idea to reality",
+      "Generates AI-powered execution roadmaps tailored to project goals",
+      "Built for posting project concepts, finding collaborators, and building together",
+    ],
+  },
+  {
+    id: "zuzu-hermes",
+    title: "ZUZU — Personal AI Assistant (via Hermes)",
+    category: "AI & Software",
+    summary:
+      "My personal AI assistant built through Hermes — places calls, executes every daily task autonomously, and responds to hands-free voice commands.",
+    problem:
+      "Standard chat assistants stop at text replies and cannot take real-world action, handle live phone calls, or run multi-step personal workflows hands-free.",
+    solution:
+      "Built ZUZU on top of Hermes as an always-on personal AI assistant with voice-command control, autonomous calling capabilities, and end-to-end task execution backed by smart LLM routing.",
+    tags: ["Hermes Agent", "ZUZU AI", "Voice Commands", "Autonomous Calling", "Model-Routing"],
+    liveUrl: null,
+    githubUrl: "https://github.com/pallaa305-arch/Model-Routing",
+    architecture: {
+      trigger: "Voice command, live trigger, or scheduled task dispatched to ZUZU via Hermes",
+      coreLoop: "Voice & intent parsing -> Hermes agent orchestration -> autonomous call / tool execution -> confirmation",
+      stack: "Hermes Agent, Voice Command Interface, Calling Pipeline, Python Model-Routing Plugin",
+      safeguard: "Capability-based Model-Routing discovers free/resilient LLMs across providers with 429 failover",
+    },
+    highlights: [
+      "Powered by Hermes to handle real-world tasks end-to-end on my behalf",
+      "Supports natural voice commands for fast hands-free control and delegation",
+      "Autonomous calling workflow handles phone outreach and coordination tasks",
+      "Paired with open-source Hermes Model-Routing plugin for resilient multi-provider inference",
+    ],
+  },
+  {
+    id: "people-os",
+    title: "People OS",
+    category: "AI & Software",
+    summary:
+      "Custom people and operations software built to organize workflows, team coordination, and daily execution tracking in one unified system.",
+    problem:
+      "Managing people workflows, responsibilities, and operational updates across scattered chats and sheets creates delays and missed follow-ups.",
+    solution:
+      "Created People OS as a structured operating interface that centralizes people records, task ownership, and operational clarity.",
+    tags: ["People OS", "Operations Software", "Workflow Tracking", "System Design"],
+    liveUrl: null,
+    githubUrl: null,
+    architecture: {
+      trigger: "Role assignment, check-in, or workflow status update inside People OS",
+      coreLoop: "Structured people directory -> active task routing -> status & accountability view",
+      stack: "Custom Web Software, Modular Workflow Architecture",
+      safeguard: "Clear ownership boundaries and structured records prevent operational blind spots",
+    },
+    highlights: [
+      "Centralizes people coordination, active workflows, and accountability",
+      "Designed for clean day-to-day operational visibility without tool clutter",
+      "Built to mirror real execution rhythms instead of rigid legacy HR forms",
+    ],
+  },
+  {
     id: "edu-assist-ai",
     title: "Edu-Assist-AI",
-    category: "GitHub",
+    category: "Web Platforms",
     summary: "AI-powered education assistant with Gemini integration built with React and Vite.",
     problem:
       "Students needed fast, structured academic assistance, concept explanations, and study support outside classroom hours.",
@@ -193,6 +269,35 @@ export const projects = [
       "Lightweight React + Vite frontend architecture",
     ],
   },
+  {
+    id: "goodmemories",
+    title: "Goodmemories",
+    category: "Web Platforms",
+    summary:
+      "Dedicated memory-keeping software built to capture, organize, and revisit meaningful moments in a calm, distraction-free experience.",
+    problem:
+      "Meaningful personal moments get buried across noisy camera rolls, messaging threads, and fragmented folders.",
+    solution:
+      "Built Goodmemories as a focused digital space to store, curate, and revisit memories with clean structure and intent.",
+    tags: ["Goodmemories", "Web App", "Personal Software", "UX Design"],
+    liveUrl: null,
+    githubUrl: null,
+    architecture: {
+      trigger: "Saving a memory entry, note, or milestone snapshot",
+      coreLoop: "Capture & tag -> chronological memory organization -> curated recall view",
+      stack: "Web Application, Structured Memory Store, Clean Editorial UI",
+      safeguard: "Minimalist structure keeps personal archives fast to browse and clutter-free",
+    },
+    highlights: [
+      "Purpose-built around calm, intentional personal memory archiving",
+      "Clean organization makes past moments easy to revisit without social feed noise",
+      "Crafted as lightweight, everyday personal software",
+    ],
+  },
+];
+
+// Earlier websites, GitHub tools & automation workflows shown point-wise in the "See More" drawer
+export const earlierProjects = [
   {
     id: "clientreply-ai-wrapper",
     title: "clientreply-ai-wrapper",
@@ -341,14 +446,26 @@ export const projects = [
 
 export const experiences = [
   {
+    id: "build-my-insurance-advisors",
+    role: "Build My Insurance Advisors",
+    period: "Present",
+    type: "Current Company",
+    current: true,
+    bullets: [
+      "Currently working for Build My Insurance Advisors, building and supporting practical software systems and AI-powered operational workflows",
+      "Streamlining advisory workflows, internal coordination, and day-to-day execution through automation and clean tooling",
+      "Applying SOP-driven QA and rapid iteration to keep team operations fast and dependable",
+    ],
+  },
+  {
     id: "ai-architect-operator",
     role: "AI Architect & Automation Operator (Independent)",
     period: "2025 – Present",
     type: "Independent Operations",
     bullets: [
-      "Built daily AI-driven execution pipelines: trend research -> product creation -> listing QA -> social promotion -> lead follow-up",
-      "Implemented listing quality framework to ensure required fields (title, summary, thumbnail, amount, content) before publish",
-      "Created conversion-focused post systems for X, LinkedIn, Reddit, and Pinterest with repeatable copy structures",
+      "Built ZUZU via Hermes — a voice-command personal AI assistant that places calls and executes end-to-end daily tasks",
+      "Shipped web & software systems including IdeaTo (ideato.site), People OS, Edu-Assist-AI, and Goodmemories",
+      "Implemented listing quality framework and automated execution pipelines across digital operations",
       "Reduced breakdown during long runs using browser tab hygiene and gateway recovery SOPs",
     ],
   },
@@ -371,6 +488,7 @@ export const skillGroups = [
     label: "Core Skills",
     items: [
       "AI Workflow Automation",
+      "Voice AI & Calling Agents",
       "Prompt Engineering",
       "Vibe Coding",
       "Browser Automation",
@@ -386,6 +504,7 @@ export const skillGroups = [
     id: "tools-platforms",
     label: "Tools & Platforms",
     items: [
+      "Hermes Agent",
       "OpenClaw",
       "Gumroad",
       "Telegram",
@@ -402,11 +521,12 @@ export const skillGroups = [
     label: "Code & AI Stack",
     items: [
       "Python",
-      "HTML/CSS",
       "React",
       "Vite",
+      "HTML/CSS",
       "Gemini API",
       "Claude API",
+      "Model Routing",
     ],
   },
 ];
